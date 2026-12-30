@@ -2,6 +2,7 @@
   "name": "coolify-tui",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Terminal UI to monitor and operate Coolify, built on Coolify's MCP server",
   "type": "module",
   "bin": {

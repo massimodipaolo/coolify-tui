@@ -3,6 +3,7 @@ import type { Config } from '../config.js';
 import type { State } from '../data/store.js';
 import { ago, clock, isRunning, ts } from '../format.js';
 import { useNow } from './hooks.js';
+import { VIOLET } from './Logo.js';
 
 export type Tab = 'dashboard' | 'servers' | 'resources' | 'deployments' | 'security' | 'activity';
 export const TABS: { id: Tab; label: string }[] = [
@@ -37,8 +38,8 @@ export function Header({ s, cfg, tab, width, crumb }: { s: State; cfg: Config; t
     <Box flexDirection="column" width={width}>
       <Box justifyContent="space-between" width={width}>
         <Text wrap="truncate">
-          <Text backgroundColor="cyan" color="black" bold>
-            {' COOLIFY '}
+          <Text backgroundColor={VIOLET} color="black" bold>
+            {' (•> COOLIFY '}
           </Text>
           <Text bold> {s.version ?? '…'}</Text>
           <Text dimColor> │ </Text>

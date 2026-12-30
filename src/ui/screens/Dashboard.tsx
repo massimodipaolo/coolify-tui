@@ -4,6 +4,7 @@ import { cleanupSummary, computeAlerts, type Alert } from '../../data/alerts.js'
 import type { ServerView, State } from '../../data/store.js';
 import { bytes, fit, isRunning, pctColor, resample, spark, ts, when } from '../../format.js';
 import { move, windowStart } from '../hooks.js';
+import { Splash } from '../Logo.js';
 import { H, sortKey, sortRows, type Sort, type SortCol } from '../sort.js';
 
 const memPct = (x: ServerView) => {
@@ -180,6 +181,11 @@ export function Dashboard({
   const sw = sparkWidth(width);
   const cleanupW = Math.max(8, width - (3 + 24 + 1 + 3 * (sw + 6) + 8 + 6 + 1 + 9 + 4 + 5));
   const detailW = Math.max(20, Math.min(56, width - 90));
+
+  if (!total) {
+    const text = s.connectError ? 'Not connected' : s.updated.servers ? 'No servers.' : 'Loading servers…';
+    return <Splash width={width} height={height} text={text} />;
+  }
 
   return (
     <Box flexDirection="column" height={height} width={width} overflow="hidden">
