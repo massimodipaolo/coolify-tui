@@ -475,7 +475,7 @@ export class Store {
     const result: Record<string, Uptime> = {};
     for (const r of this.state.resources) {
       if (r.kind !== 'application' || result[r.uuid]) continue;
-      const deployed = this.lastFinished.get(r.uuid) ?? NaN;
+      const deployed = this.lastFinished.get(r.uuid) ?? Number.NaN;
       const app = this.restartInfo.get(r.uuid);
       const restarted = ts(app?.last_restart_at);
       result[r.uuid] =

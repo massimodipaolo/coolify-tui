@@ -4,8 +4,8 @@ export type Color = 'green' | 'yellow' | 'red' | 'gray' | 'cyan' | 'blue' | 'mag
 
 /** Parses Coolify timestamps; values without a timezone are UTC. */
 export function ts(s?: string | null): number {
-  if (!s) return NaN;
-  return Date.parse(/[zZ]|[+-]\d\d:?\d\d$/.test(s) ? s : s.replace(' ', 'T') + 'Z');
+  if (!s) return Number.NaN;
+  return Date.parse(/([zZ]|[+-]\d\d:?\d\d)$/.test(s) ? s : s.replace(' ', 'T') + 'Z');
 }
 
 /** Truncates (with …) or pads a string to exactly `w` cells. */

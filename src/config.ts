@@ -31,11 +31,11 @@ export interface Config extends Profile {
 
 const truthy = (v?: string) => /^(1|true|yes|on)$/i.test(v ?? '');
 const list = (v?: string) => (v ?? '').split(',').map((s) => s.trim()).filter(Boolean);
-const cleanUrl = (v?: string) =>
-  (v ?? '')
-    .trim()
-    .replace(/\/+$/, '')
-    .replace(/\/(api\/v1|mcp)$/, '');
+function cleanUrl(v?: string): string {
+  let url = (v ?? '').trim();
+  while (url.endsWith('/')) url = url.slice(0, -1);
+  return url.replace(/\/(api\/v1|mcp)$/, '');
+}
 
 function argValue(args: string[], name: string): string | undefined {
   const i = args.indexOf(name);
@@ -63,7 +63,8 @@ export function readProfiles(env = process.env, forceReadonly = false): Profile[
   const names = Object.keys(env)
     .map((k) => /^COOLIFY_(.+)_API_URL$/.exec(k)?.[1])
     .filter((n): n is string => !!n)
-    .sort();
+    // Not localeCompare: without a "default" profile the first one is active, so the order can't depend on the machine.
+    .sort((a, b) => (a < b ? -1 : 1));
   for (const n of names) {
     const p = make(n.toLowerCase().replace(/_/g, '-'), `COOLIFY_${n}_`);
     if (p) profiles.push(p);

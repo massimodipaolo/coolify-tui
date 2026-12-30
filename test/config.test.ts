@@ -38,7 +38,7 @@ describe('readProfiles', () => {
   it('reads the default profile and the named ones, in order', () => {
     const p = readProfiles({
       COOLIFY_API_URL: 'https://a.example.com/', COOLIFY_API_KEY: ' k ', COOLIFY_SERVERS: 'web-01, web-02,',
-      COOLIFY_TEAM_B_API_URL: 'https://b.example.com/api/v1', COOLIFY_TEAM_B_API_KEY: 'b', COOLIFY_TEAM_B_READONLY: 'yes',
+      COOLIFY_TEAM_B_API_URL: 'https://b.example.com/api/v1//', COOLIFY_TEAM_B_API_KEY: 'b', COOLIFY_TEAM_B_READONLY: 'yes',
       COOLIFY_ALPHA_API_URL: 'https://c.example.com/mcp', COOLIFY_ALPHA_API_KEY: 'c',
     });
     expect(p).toEqual([
@@ -46,6 +46,11 @@ describe('readProfiles', () => {
       { name: 'alpha', baseUrl: 'https://c.example.com', apiKey: 'c', servers: [], readonly: false },
       { name: 'team-b', baseUrl: 'https://b.example.com', apiKey: 'b', servers: [], readonly: true },
     ]);
+  });
+  it('sorts the names the same way on every machine', () => {
+    const names = ['TEAM_B', 'TEAMA', 'TEAM2', 'ALPHA'];
+    const env = Object.fromEntries(names.flatMap((n) => [[`COOLIFY_${n}_API_URL`, 'https://a'], [`COOLIFY_${n}_API_KEY`, 'k']]));
+    expect(readProfiles(env).map((p) => p.name)).toEqual(['alpha', 'team2', 'teama', 'team-b']);
   });
   it('skips profiles without a key', () => expect(readProfiles({ COOLIFY_API_URL: 'https://a.example.com' })).toEqual([]));
   it('COOLIFY_READONLY and --readonly apply to every profile', () => {

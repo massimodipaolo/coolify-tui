@@ -5,29 +5,29 @@ import { config, setState } from '../helpers/store.js';
 
 describe('moving around', () => {
   it('every tab opens with its number, Tab and Shift+Tab', async () => {
-    const { press, sees } = await open();
-    await sees('Acme', '4/4 up', '13 running, 1 down', 'Needs attention (8)');
+    const { press } = await open();
+    await expect(app).toShow('Acme', '4/4 up', '13 running, 1 down', 'Needs attention (8)');
     for (const [key, text] of [['2', 'Docker cleanup'], ['3', 'Showing 14/14'], ['4', '1 building, 1 queued'], ['5', 'KEV'], ['6', 'Show changes']]) {
       await press(key);
-      await sees(text);
+      await expect(app).toShow(text);
     }
     await press(KEY.tab);
-    await sees('Needs attention');
+    await expect(app).toShow('Needs attention');
     await press(KEY.shiftTab);
-    await sees('Show changes');
+    await expect(app).toShow('Show changes');
   });
   it('? opens the help and any key closes it', async () => {
-    const { press, sees, gone } = await open();
+    const { press } = await open();
     await press('?');
-    await sees('any key closes the help');
+    await expect(app).toShow('any key closes the help');
     await press('3'); // closes, does not change tab
-    await gone('any key closes the help');
-    await sees('Needs attention');
+    await expect(app).not.toShow('any key closes the help');
+    await expect(app).toShow('Needs attention');
   });
   it('u refreshes every part', async () => {
-    const { press, sees } = await open();
+    const { press } = await open();
     await press('u');
-    await sees('Refreshing…');
+    await expect(app).toShow('Refreshing…');
     expect(app.calls.refresh.mock.calls).toHaveLength(6);
   });
   it('fits narrow and short terminals', async () => {
@@ -69,10 +69,10 @@ describe('sorting', () => {
 
 describe('dashboard', () => {
   it('shows the splash until there is data, and connection errors', async () => {
-    const { sees } = await open({ patch: { servers: [], resources: [], security: [], activeDeployments: [], failedDeployments: [], updated: {} } });
-    await sees('Loading servers…');
+    await open({ patch: { servers: [], resources: [], security: [], activeDeployments: [], failedDeployments: [], updated: {} } });
+    await expect(app).toShow('Loading servers…');
     setState(app.store, { connectError: 'Unauthorized (401): check COOLIFY_API_KEY.' });
-    await sees('✘ Unauthorized (401)', 'Not connected');
+    await expect(app).toShow('✘ Unauthorized (401)', 'Not connected');
   });
   it('sorts with the top-style keys', async () => {
     const { press, text } = await open();
@@ -86,63 +86,63 @@ describe('dashboard', () => {
     expect(first()).toBe('build-01'); // CPU
   });
   it('Enter opens the server, then its resources', async () => {
-    const { press, sees } = await open();
+    const { press } = await open();
     await press(KEY.down, KEY.enter);
-    await sees('IP 192.0.2.12');
+    await expect(app).toShow('IP 192.0.2.12');
     await press(KEY.enter);
-    await sees('Server db-01', 'Showing 3/14');
+    await expect(app).toShow('Server db-01', 'Showing 3/14');
     await press(KEY.esc);
-    await sees('Server all', 'Showing 14/14');
+    await expect(app).toShow('Server all', 'Showing 14/14');
   });
   it.each([
     [0, 'image-resizer', 'Tools/production'], [1, 'umami', 'security › umami'],
   ])('alert %d opens %s', async (n, title, text) => {
-    const { press, sees } = await open();
+    const { press } = await open();
     await press(KEY.down, KEY.down, KEY.down, KEY.down, ...Array<string>(n).fill(KEY.down), KEY.enter);
-    await sees(title, text);
+    await expect(app).toShow(title, text);
   });
   it('says when all is well', async () => {
-    const { sees } = await open({ patch: { servers: [servers[1]], resources: [], security: [], activeDeployments: [], failedDeployments: [] } });
-    await sees('✔ All good.');
+    await open({ patch: { servers: [servers[1]], resources: [], security: [], activeDeployments: [], failedDeployments: [] } });
+    await expect(app).toShow('✔ All good.');
   });
 });
 
 describe('servers', () => {
   it('shows the details of the selected one', async () => {
-    const { press, sees } = await open();
+    const { press } = await open();
     await press('2', KEY.end);
-    await sees('IP 192.0.2.14', 'proxy traefik running', 'Ubuntu 24.04 LTS', 'daily at 00:00', 'keeps rollback images', '58%→52%', 'image-resizer', 'shop.example.com');
+    await expect(app).toShow('IP 192.0.2.14', 'proxy traefik running', 'Ubuntu 24.04 LTS', 'daily at 00:00', 'keeps rollback images', '58%→52%', 'image-resizer', 'shop.example.com');
   });
   it.each([['0 * * * *', 'hourly'], ['*/15 * * * *', 'every 15 min'], ['0 3 * * 1', '0 3 * * 1']])('cleanup schedule %s reads "%s"', async (cron, text) => {
     const cleanup = { ...servers[0].cleanup!, docker_cleanup_frequency: cron, force_docker_cleanup: true, delete_unused_volumes: true, disable_application_image_retention: true };
-    const { press, sees } = await open({ patch: { servers: [{ ...servers[0], cleanup }] } });
+    const { press } = await open({ patch: { servers: [{ ...servers[0], cleanup }] } });
     await press('2');
-    await sees(`schedule ${text} · above 80% · forced · removes rollback images · volumes yes`);
+    await expect(app).toShow(`schedule ${text} · above 80% · forced · removes rollback images · volumes yes`);
     await press('c');
-    await sees('Removes unused images, unused volumes, unused networks. [y/N]');
+    await expect(app).toShow('Removes unused images, unused volumes, unused networks. [y/N]');
   });
   it('copes with a server that gives nothing', async () => {
     const bare = { uuid: 'x', name: 'old-01', ip: '192.0.2.99', is_reachable: false, is_usable: false, cleanupRuns: [], metricsError: 'metrics off' };
-    const { press, sees } = await open({ patch: { servers: [{ ...bare, job: { state: 'failed', message: 'no space', at: NOW } }] } });
+    const { press } = await open({ patch: { servers: [{ ...bare, job: { state: 'failed', message: 'no space', at: NOW } }] } });
     await press('2');
-    await sees('unreachable', 'Metrics are off', 'cleanup from this console: no space');
+    await expect(app).toShow('unreachable', 'Metrics are off', 'cleanup from this console: no space');
   });
   it('cleanup asks first; anything but y cancels', async () => {
-    const { press, sees } = await open();
+    const { press } = await open();
     await press('2', 'c');
-    await sees('Run Docker cleanup on build-01 now? Removes unused images, unused networks (rollback images are kept). [y/N]');
+    await expect(app).toShow('Run Docker cleanup on build-01 now? Removes unused images, unused networks (rollback images are kept). [y/N]');
     await press('n');
-    await sees('Cancelled.');
+    await expect(app).toShow('Cancelled.');
     expect(app.calls.cleanup).not.toHaveBeenCalled();
     await press('c', 'y');
     expect(app.calls.cleanup).toHaveBeenCalledWith('build-01');
   });
   it('the proxy restarts only after typing yes', async () => {
-    const { press, sees } = await open();
+    const { press } = await open();
     await press('2', 'p');
-    await sees('Type “yes” and press Enter');
+    await expect(app).toShow('Type “yes” and press Enter');
     await press('n', 'o', KEY.enter);
-    await sees('Cancelled.');
+    await expect(app).toShow('Cancelled.');
     await press('p', 'y', 'e', 'z', KEY.backspace, 's', KEY.enter);
     expect(app.calls.restartProxy).toHaveBeenCalledTimes(1);
     await press('p', 'y', 'e', 's', KEY.esc);
@@ -152,8 +152,8 @@ describe('servers', () => {
 
 describe('read-only', () => {
   it('no action has a key or a hint', async () => {
-    const { press, sees, text } = await open({ cfg: config({ readonly: true }) });
-    await sees('read-only');
+    const { press, text } = await open({ cfg: config({ readonly: true }) });
+    await expect(app).toShow('read-only');
     await press('2', 'c', 'p');
     expect(text()).not.toMatch(/\[y\/N\]|Type “|cleanup ·|restart proxy/);
     await press('3', 'r');
@@ -171,18 +171,18 @@ describe('profiles', () => {
   const cfg = config({ profiles: [profile('default'), profile('staging', true)] });
   it('P picks another one', async () => {
     const onSwitchProfile = vi.fn();
-    const { press, sees, gone, line } = await open({ cfg, onSwitchProfile });
-    await sees('[default]');
+    const { press, line } = await open({ cfg, onSwitchProfile });
+    await expect(app).toShow('[default]');
     await press('P');
-    await sees('Switch profile', '● default');
+    await expect(app).toShow('Switch profile', '● default');
     expect(line('staging.example.com')).toContain('read-only');
     await press(KEY.enter); // the current one
-    await gone('Switch profile');
+    await expect(app).not.toShow('Switch profile');
     expect(onSwitchProfile).not.toHaveBeenCalled();
     await press('P', KEY.down, KEY.enter);
     expect(onSwitchProfile).toHaveBeenCalledWith('staging');
     await press('P', KEY.esc);
-    await gone('Switch profile');
+    await expect(app).not.toShow('Switch profile');
   });
   it('with one profile there is nothing to pick', async () => {
     const { press, text } = await open({ onSwitchProfile: vi.fn() });

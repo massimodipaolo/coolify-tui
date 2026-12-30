@@ -1,5 +1,5 @@
 import { stripVTControlCharacters } from 'node:util';
-import { afterEach, beforeEach, vi } from 'vitest';
+import { afterEach, beforeEach, expect, vi } from 'vitest';
 import type { Config } from '../../src/config.js';
 import type { State } from '../../src/data/store.js';
 import { NOW } from '../../scripts/sample-data.js';
@@ -12,8 +12,38 @@ export const KEY = {
 };
 
 let terminal: Terminal | undefined;
-/** The store behind the screen that is open, and what it was asked to do. */
-export let app: ReturnType<typeof demoStore> & { close(): void };
+interface Screen {
+  /** What is on the screen, as plain text. */
+  text(): string;
+  press: Terminal['press'];
+  close(): void;
+}
+/** The screen that is open, the store behind it and what that was asked to do. */
+export let app: ReturnType<typeof demoStore> & Screen;
+
+declare module 'vitest' {
+  // The type parameters have to be written as Vitest writes them.
+  interface Matchers<R extends void | Promise<void> = void | Promise<void>, T = unknown> {
+    /** Waits until all these texts are on the screen; with `not`, until none is. */
+    toShow(...parts: string[]): Promise<void>;
+  }
+}
+expect.extend({
+  async toShow(screen: Screen, ...parts: string[]) {
+    const not = this.isNot ?? false; // undefined without `.not`, whatever its type says
+    const end = performance.now() + 4000; // the clock of Date stands still
+    let wrong: string[];
+    do {
+      const text = screen.text();
+      wrong = parts.filter((p) => text.includes(p) === not);
+      if (wrong.length) await new Promise((r) => setTimeout(r, 15));
+    } while (wrong.length && performance.now() < end);
+    return {
+      pass: wrong.length ? not : !not,
+      message: () => `Expected ${wrong.map((p) => `"${p}"`).join(', ')} ${not ? 'not ' : ''}to be on the screen:\n${screen.text()}`,
+    };
+  },
+});
 
 // The clock stands at the moment the sample data describes.
 beforeEach(() => void vi.useFakeTimers({ toFake: ['Date'], now: NOW }));
@@ -36,21 +66,6 @@ interface Options {
 export async function open({ cfg = config(), patch, ...size }: Options = {}) {
   const demo = demoStore(cfg, patch);
   const t = (terminal = await openApp(demo.store, cfg, { settleMs: 30, columns: 160, rows: 45, ...size }));
-  app = { ...demo, close: t.close };
-  const text = () => stripVTControlCharacters(t.frame());
-  const wait = async (what: string, ok: () => boolean) => {
-    const end = performance.now() + 4000; // the clock of Date stands still
-    while (!ok()) {
-      if (performance.now() > end) throw new Error(`Expected ${what} on the screen:\n${text()}`);
-      await new Promise((r) => setTimeout(r, 15));
-    }
-  };
-  return {
-    text,
-    press: t.press,
-    /** Waits until all these texts are on the screen. */
-    sees: (...parts: string[]) => wait(parts.map((p) => `"${p}"`).join(', '), () => parts.every((p) => text().includes(p))),
-    gone: (part: string) => wait(`no "${part}"`, () => !text().includes(part)),
-    line: (part: string) => text().split('\n').find((l) => l.includes(part)) ?? '',
-  };
+  app = { ...demo, text: () => stripVTControlCharacters(t.frame()), press: t.press, close: t.close };
+  return { ...app, line: (part: string) => app.text().split('\n').find((l) => l.includes(part)) ?? '' };
 }

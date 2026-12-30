@@ -80,9 +80,9 @@ export const resources = [
 ];
 uptime['shop-worker-production'] = { since: NOW - 3 * HOUR, autoRestart: 'crash', restartCount: 2 };
 
-const deployment = (name: string, server_name: string, status: string, ago: number, took: number, commit: string, commit_message: string, extra: Partial<Deployment> = { is_webhook: true }): Deployment => ({
+const deployment = (name: string, server_name: string, status: string, ago: number, took: number, commit: string, commit_message: string, extra?: Partial<Deployment>): Deployment => ({
   deployment_uuid: `${name}-${ago}`, application_uuid: `${name}-production`, application_name: name, server_name, status, commit, commit_message,
-  created_at: iso(ago), updated_at: iso(ago - took), finished_at: took ? iso(ago - took) : null, ...extra,
+  created_at: iso(ago), updated_at: iso(ago - took), finished_at: took ? iso(ago - took) : null, ...(extra ?? { is_webhook: true }),
 });
 export const active = [
   deployment('docs', 'web-02', 'queued', MIN, 0, '5d0c7e19', 'Document the new webhook format'),
