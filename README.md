@@ -232,6 +232,10 @@ The tests need no Coolify and never contact one: `test/setup.ts` clears the `COO
 
 `pnpm test:coverage` fails when coverage drops below the limits in `vitest.config.ts`, and raises them when it improves. `src/cli.tsx` counts as 0%: it is tested, but as a separate process that coverage does not see.
 
+### Updating the dependencies
+
+`pnpm deps:update` moves every dependency to its latest version, major versions included, then runs the type check, the build, the tests with coverage and `pnpm audit`. It stops at the first step that fails. To go back: `git restore package.json pnpm-lock.yaml && pnpm install`.
+
 ## HTTP mode (`--serve`)
 
 One process polls Coolify and serves what the console knows, for monitoring tools such as Uptime Kuma. It is read-only: it never runs an action, and the API key stays in the process.

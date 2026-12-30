@@ -19,22 +19,23 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "deps:update": "pnpm update --latest && pnpm typecheck && pnpm build && pnpm test:coverage && pnpm audit",
     "console": "node dist/cli.js",
     "serve": "tsx src/cli.tsx --serve",
     "screenshots": "tsx scripts/screenshots.ts",
     "prepare": "git config core.hooksPath .githooks || exit 0"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "ink": "^8.0.0",
     "react": "^19.3.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@vitest/coverage-v8": "5.1.2",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
+    "tsx": "^4.23.17",
+    "typescript": "^7.1.2",
     "vitest": "5.1.2"
   },
   "packageManager": "pnpm@12.15.0",
