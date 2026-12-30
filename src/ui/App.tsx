@@ -8,6 +8,7 @@ import { Footer, type Prompt } from './Footer.js';
 import { Header, TABS, type Tab } from './Header.js';
 import { Help } from './Help.js';
 import { move, useStoreState } from './hooks.js';
+import { ListRow } from './ListRow.js';
 import type { Sort } from './sort.js';
 import { Activity, type ActivityTarget } from './screens/Activity.js';
 import { Dashboard } from './screens/Dashboard.js';
@@ -246,11 +247,11 @@ export function App({ store, cfg, onSwitchProfile }: { store: Store; cfg: Config
         <Text dimColor>Each profile is a Coolify URL + token (one team). Set them as COOLIFY_&lt;NAME&gt;_API_URL / _API_KEY.</Text>
         <Text> </Text>
         {cfg.profiles.map((p, i) => (
-          <Text key={p.name} inverse={i === picker} wrap="truncate">
+          <ListRow key={p.name} selected={i === picker}>
             {p.name === cfg.name ? ' ● ' : '   '}
             {p.name.padEnd(20)} <Text dimColor>{p.baseUrl.replace(/^https?:\/\//, '')}</Text>
             {p.readonly ? <Text color="yellow"> read-only</Text> : null}
-          </Text>
+          </ListRow>
         ))}
       </Box>
     );

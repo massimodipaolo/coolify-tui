@@ -4,6 +4,7 @@ import type { ControlAction, LogTarget, ResourceView, State, Store } from '../..
 import type { Deployment, ServiceChild } from '../../mcp/types.js';
 import { ago, deployColor, deployDuration, domains, dur, fit, isRunning, securityColor, securityLabel, shortSha, statusColor, trigger, ts, when } from '../../format.js';
 import { move, useAsync, useNow } from '../hooks.js';
+import { ListRow } from '../ListRow.js';
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -241,11 +242,11 @@ export function ResourceDetail({
           <Text> </Text>
           <Text bold> Containers ({children.length})</Text>
           {children.map((c, i) => (
-            <Text key={c.uuid} wrap="truncate" inverse={active && i === cur}>
+            <ListRow key={c.uuid} selected={active && i === cur}>
               {'  '}
               <Text color={statusColor(c.status)}>{fit(c.status, 17)}</Text> {fit(c.human_name || c.name, 28)}{' '}
               <Text dimColor>{fit(c.image ?? '', 30)}</Text> {domains(c.fqdn).join('  ')}
-            </Text>
+            </ListRow>
           ))}
         </Box>
       ) : null}
@@ -258,14 +259,14 @@ export function ResourceDetail({
             Recent deployments <Text dimColor>({deps.data?.length ?? '…'})</Text>
           </Text>
           {(deps.data ?? []).slice(0, Math.max(1, height - 16)).map((x, i) => (
-            <Text key={x.deployment_uuid} wrap="truncate" inverse={active && i === cur}>
+            <ListRow key={x.deployment_uuid} selected={active && i === cur}>
               {'  '}
               <Text color={deployColor(x.status)}>{fit(x.status.replace('_', ' '), 12)}</Text>
               {fit(when(ts(x.created_at)), 12)}
               {fit(deployDuration(x, Date.now()), 9, 'right')} <Text dimColor>{fit(trigger(x), 9)}</Text>
               <Text color="magenta">{fit(shortSha(x.commit), 8)}</Text>
               {(x.commit_message ?? '').split('\n')[0]}
-            </Text>
+            </ListRow>
           ))}
         </Box>
       ) : null}

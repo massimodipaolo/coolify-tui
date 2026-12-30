@@ -4,6 +4,7 @@ import { cleanupSummary, computeAlerts, type Alert } from '../../data/alerts.js'
 import type { ServerView, State } from '../../data/store.js';
 import { bytes, fit, isRunning, pctColor, resample, spark, ts, when } from '../../format.js';
 import { move, windowStart } from '../hooks.js';
+import { ListRow } from '../ListRow.js';
 import { Splash } from '../Logo.js';
 import { H, sortKey, sortRows, type Sort, type SortCol } from '../sort.js';
 
@@ -71,7 +72,7 @@ export function ServerRow({ srv, s, sel, sw, cleanupW }: { srv: ServerView; s: S
   const run = srv.cleanupRuns[0];
   const memSeries = srv.metrics?.series.memory_used_bytes?.map(([t, v]): [number, number] => [t, c ? (v / c.memory_total_bytes) * 100 : 0]);
   return (
-    <Text wrap="truncate" inverse={sel}>
+    <ListRow selected={sel}>
       <Text color={srv.is_reachable ? 'green' : 'red'}>{srv.is_reachable ? ' ● ' : ' ✘ '}</Text>
       <Text bold>{fit(srv.name, 24)}</Text>{' '}
       {c ? (
@@ -98,7 +99,7 @@ export function ServerRow({ srv, s, sel, sw, cleanupW }: { srv: ServerView; s: S
           cleanupW,
         )}
       </Text>
-    </Text>
+    </ListRow>
   );
 }
 
@@ -208,11 +209,11 @@ export function Dashboard({
       {alerts.slice(aStart.current, aStart.current + alertsH).map((a, i) => {
         const idx = aStart.current + i;
         return (
-          <Text key={idx} wrap="truncate" inverse={active && servers.length + idx === cur}>
+          <ListRow key={idx} selected={active && servers.length + idx === cur}>
             {' '}
             <Text color={LEVEL[a.level]}>{a.icon}</Text> <Text bold>{fit(a.title, 42)}</Text>{' '}
             <Text color={LEVEL[a.level]}>{fit(a.detail, detailW)}</Text> <Text dimColor>{a.where}</Text>
-          </Text>
+          </ListRow>
         );
       })}
     </Box>

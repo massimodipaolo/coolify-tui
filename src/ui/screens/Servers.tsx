@@ -4,6 +4,7 @@ import { cleanupSummary } from '../../data/alerts.js';
 import type { ServerView, State, Store } from '../../data/store.js';
 import { ago, bytes, fit, isRunning, pctColor, rate, resample, spark, statusColor, ts, when } from '../../format.js';
 import { move, useAsync, windowStart } from '../hooks.js';
+import { ListRow } from '../ListRow.js';
 import { sortLabel, type Sort } from '../sort.js';
 import { serverSortKey, useSortedServers } from './Dashboard.js';
 
@@ -263,11 +264,11 @@ export function Servers({
           const v = listValue(x, sort.col);
           const sel = x.uuid === srv?.uuid;
           return (
-            <Text key={x.uuid} wrap="truncate" inverse={sel && active} bold={sel}>
+            <ListRow key={x.uuid} selected={sel && active} bold={sel}>
               <Text color={x.is_reachable ? 'green' : 'red'}>{x.is_reachable ? ' ● ' : ' ✘ '}</Text>
               {fit(x.name, LIST_W - 11)}
               <Text color={v.pct === undefined ? undefined : pctColor(v.pct)}>{fit(v.text, 7, 'right')}</Text>{' '}
-            </Text>
+            </ListRow>
           );
         })}
       </Box>

@@ -4,6 +4,7 @@ import type { State } from '../../data/store.js';
 import type { VulnResource } from '../../mcp/types.js';
 import { ago, fit, SECURITY_ORDER, securityColor, securityLabel, ts } from '../../format.js';
 import { move, useNow, windowStart } from '../hooks.js';
+import { ListRow } from '../ListRow.js';
 import { H, sortKey, sortLabel, sortRows, type Sort, type SortCol } from '../sort.js';
 
 const rank = (st: string) => {
@@ -169,7 +170,7 @@ export function Security({
         const on = active && v.uuid === sel?.uuid;
         const x = v.security;
         return (
-          <Text key={v.uuid} wrap="truncate" inverse={on}>
+          <ListRow key={v.uuid} selected={on}>
             {' '}
             <Text color={securityColor(x.status)} bold={x.status === 'update_now'}>
               {fit((x.any_exploited ? '☣ ' : '') + securityLabel(x.status), W.status)}
@@ -182,7 +183,7 @@ export function Security({
             {fit(v.images?.total ? `${v.images.update ?? 0}/${v.images.total}` : '—', W.img, 'right')} <Text dimColor={!on}>{fit(x.checked_at ? ago(ts(x.checked_at), now) : '—', W.checked, 'right')}</Text>
             {'  '}
             {fit(x.action ?? x.check_reason ?? '', actW)}
-          </Text>
+          </ListRow>
         );
       })}
       <Box flexGrow={1} />

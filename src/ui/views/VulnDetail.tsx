@@ -4,6 +4,7 @@ import type { State, Store } from '../../data/store.js';
 import type { VulnFinding } from '../../mcp/types.js';
 import { ago, fit, securityColor, securityLabel, severityColor, ts } from '../../format.js';
 import { move, useAsync, useNow, windowStart } from '../hooks.js';
+import { ListRow } from '../ListRow.js';
 import { H, sortKey, sortLabel, sortRows, type Sort, type SortCol } from '../sort.js';
 
 const SEVERITY_RANK: Record<string, number> = { critical: 0, high: 1, medium: 2, low: 3, negligible: 4, unknown: 5 };
@@ -237,7 +238,7 @@ export function VulnDetail({
       {rows.slice(start.current, start.current + listH).map((f, i) => {
         const on = active && start.current + i === cur;
         return (
-          <Text key={`${f.id}:${f.package}:${f.image_ref}:${i}`} wrap="truncate" inverse={on}>
+          <ListRow key={`${f.id}:${f.package}:${f.image_ref}:${i}`} selected={on}>
             {' '}
             <Text color={severityColor(f.severity)} bold={f.severity === 'critical'}>
               {fit(f.severity, W.sev)}
@@ -246,7 +247,7 @@ export function VulnDetail({
             {fit(f.epss !== undefined && f.epss !== null ? `${Math.round(f.epss * 100)}%` : '', W.epss, 'right')} {fit(f.package ?? '', W.pkg)}{' '}
             <Text dimColor={!on}>{fit(f.version ?? '', W.ver)}</Text> <Text color={f.fixed_in ? 'green' : 'gray'}>{fit(f.fixed_in ?? 'no fix', W.fix)}</Text>
             {fit(f.title ?? '', titleW)}
-          </Text>
+          </ListRow>
         );
       })}
       <Box flexGrow={1} />

@@ -4,6 +4,7 @@ import type { State, Store } from '../../data/store.js';
 import type { AuditEvent } from '../../mcp/types.js';
 import { describeChanges, describeFields, fit, sourceColor, ts, when } from '../../format.js';
 import { move, useAsync, windowStart } from '../hooks.js';
+import { ListRow } from '../ListRow.js';
 import { H, sortKey, sortLabel, sortRows, type Sort, type SortCol } from '../sort.js';
 
 type Show = 'changes' | 'all' | 'ui' | 'api' | 'mcp' | 'webhook';
@@ -155,7 +156,7 @@ export function Activity({
     { isActive: active },
   );
 
-  const W = width >= 140 ? { when: 12, source: 8, event: 32, res: 34, actor: 26 } : { when: 12, source: 8, event: 24, res: 26, actor: 18 };
+  const W = width >= 140 ? { when: 12, source: 9, event: 32, res: 34, actor: 26 } : { when: 12, source: 9, event: 24, res: 26, actor: 18 };
   const descW = Math.max(10, width - (W.when + W.source + W.event + W.res + W.actor + 6));
 
   const t = sel ? targetOf(sel) : undefined;
@@ -204,13 +205,13 @@ export function Activity({
         const on = active && e.id === sel?.id;
         const level = e.level === 'error' ? 'red' : e.level === 'warning' ? 'yellow' : undefined;
         return (
-          <Text key={e.id} wrap="truncate" inverse={on}>
+          <ListRow key={e.id} selected={on}>
             {' '}
             {fit(when(ts(e.created_at)), W.when)}
             <Text color={sourceColor(e.source)}>{fit(e.source, W.source)}</Text> <Text color={level}>{fit(shortEvent(e), W.event)}</Text>{' '}
             <Text color={known.has(targetOf(e).resourceUuid ?? '') ? 'cyan' : undefined}>{fit(resourceName(e), W.res)}</Text>{' '}
             <Text dimColor={!on}>{fit(actor(e), W.actor)}</Text> {fit(e.description ?? '', descW)}
-          </Text>
+          </ListRow>
         );
       })}
       <Box flexGrow={1} />

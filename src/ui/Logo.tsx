@@ -1,4 +1,5 @@
 import { Box, Text } from 'ink';
+import { manyColors } from '../format.js';
 
 /** The violet of the logo's tile (assets/logo.svg). */
 export const VIOLET = '#A391FF';
@@ -64,7 +65,7 @@ export function Logo() {
 
 /** Shown until the first data arrives. The logo needs colours and some height; without them only the text is left. */
 export function Splash({ width, height, text }: { width: number; height: number; text: string }) {
-  const logo = height >= SPLASH_H && process.stdout.getColorDepth?.() >= 8;
+  const logo = height >= SPLASH_H && manyColors();
   if (!logo) return <Text dimColor> {text}</Text>;
   // Whole rows: with justifyContent="center" an odd remainder makes the lines overlap.
   const top = Math.floor((height - SPLASH_H) / 2);

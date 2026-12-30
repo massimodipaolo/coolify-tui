@@ -66,6 +66,9 @@ export const clock = (t = Date.now()) => {
 export const pctColor = (p: number | undefined): Color =>
   p === undefined || !Number.isFinite(p) ? 'gray' : p >= 90 ? 'red' : p >= 75 ? 'yellow' : 'green';
 
+/** 256 colours or more: exact colours can be used. */
+export const manyColors = () => process.stdout.getColorDepth?.() >= 8;
+
 export const isRunning = (status: string) => /^running/.test(status);
 
 export function statusColor(status: string): Color {

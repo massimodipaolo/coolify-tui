@@ -3,6 +3,7 @@ import { useMemo, useRef } from 'react';
 import type { ResourceView, State } from '../../data/store.js';
 import { dur, fit, isRunning, statusColor } from '../../format.js';
 import { move, windowStart } from '../hooks.js';
+import { ListRow } from '../ListRow.js';
 import { H, sortKey, sortLabel, sortRows, type Sort, type SortCol } from '../sort.js';
 
 export interface ResourcesUi {
@@ -219,7 +220,7 @@ export function Resources({
         const act = s.actions[it.key];
         const second = ui.group === 'project' ? it.serverName : it.project;
         return (
-          <Text key={it.key} wrap="truncate" inverse={sel}>
+          <ListRow key={it.key} selected={sel}>
             <Text color={ui.flags.has(it.key) ? 'yellow' : undefined} bold={ui.flags.has(it.key)}>
               {ui.flags.has(it.key) ? ' [x] ' : ' [ ] '}
             </Text>
@@ -233,7 +234,7 @@ export function Resources({
                 {fit(`${act.state === 'error' ? '✘' : act.state === 'ok' ? '✔' : '…'} ${act.message}`, W.act)}
               </Text>
             ) : null}
-          </Text>
+          </ListRow>
         );
       })}
     </Box>

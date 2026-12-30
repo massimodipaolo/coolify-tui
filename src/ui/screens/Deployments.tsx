@@ -4,6 +4,7 @@ import type { State, Store } from '../../data/store.js';
 import type { Deployment } from '../../mcp/types.js';
 import { deployColor, deployDuration, fit, isActiveDeployment, shortSha, trigger, ts, when } from '../../format.js';
 import { move, useNow, windowStart } from '../hooks.js';
+import { ListRow } from '../ListRow.js';
 import { H, sortKey, sortLabel, sortRows, type Sort, type SortCol } from '../sort.js';
 
 const seconds = (d: Deployment, now: number) =>
@@ -117,7 +118,7 @@ export function Deployments({
     { isActive: active },
   );
 
-  const W = { status: 12, when: 12, dur: 9, app: 38, server: 24, trig: 9, sha: 8 };
+  const W = { status: 14, when: 12, dur: 9, app: 36, server: 24, trig: 9, sha: 8 };
   const msgW = Math.max(10, width - (W.status + W.when + W.dur + W.app + W.server + W.trig + W.sha + 8));
   const building = s.activeDeployments.filter((d) => d.status === 'in_progress').length;
   const queued = s.activeDeployments.filter((d) => d.status === 'queued').length;
@@ -158,7 +159,7 @@ export function Deployments({
       {rows.slice(start.current, start.current + listH).map((d) => {
         const sel = active && d.deployment_uuid === rows[cur]?.deployment_uuid;
         return (
-          <Text key={d.deployment_uuid} wrap="truncate" inverse={sel}>
+          <ListRow key={d.deployment_uuid} selected={sel}>
             {' '}
             <Text color={deployColor(d.status)} bold={isActiveDeployment(d.status)}>
               {fit((isActiveDeployment(d.status) ? '⚙ ' : '') + d.status.replace('_', ' '), W.status)}
@@ -168,7 +169,7 @@ export function Deployments({
             <Text dimColor={!sel}>{fit(trigger(d), W.trig)}</Text>
             <Text color="magenta">{fit(shortSha(d.commit), W.sha)}</Text>
             {fit((d.commit_message ?? '').split('\n')[0], msgW)}
-          </Text>
+          </ListRow>
         );
       })}
     </Box>
