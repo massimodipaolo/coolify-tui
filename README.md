@@ -4,6 +4,10 @@
 
 A terminal UI to monitor and operate the Coolify servers. It's built with [Ink](https://github.com/vadimdemedes/ink) on Coolify's REST API and [MCP server](https://coolify.io/docs/mcp/what-is-mcp).
 
+![The Dashboard: four servers with CPU, memory and disk sparklines, then the list of what needs attention](assets/screen-dashboard.svg)
+
+<sub>Screenshots use sample data.</sub>
+
 > Unofficial project, not affiliated with or endorsed by Coolify.
 
 ```
@@ -99,10 +103,24 @@ The header is always visible. It shows the Coolify version, the team (and the pr
 
    Every item can be selected: Enter opens its resource, deployment, server or vulnerabilities.
 2. **Servers:** the server list on the left, details of the selected server on the right: OS, CPUs and RAM, 24-hour charts, proxy and Traefik version, cleanup schedule and settings, the last 5 cleanups, resources that are down, and the domains it hosts. **c** runs a Docker cleanup, **p** restarts the proxy.
+
+   ![The Servers screen: the server list, and the metrics, cleanups and domains of the selected server](assets/screen-servers.svg)
+
 3. **Resources:** every app, service and database, grouped by server or project, with status and uptime. Filter, flag and restart. Enter opens the detail screen, **l** the logs.
+
+   ![The Resources screen: apps, services and databases grouped by server](assets/screen-resources.svg)
+
 4. **Deployments:** what's building or queued, then the latest deployments of the team (status, start, duration, app, server, trigger, commit). Refreshes every 5 seconds while open. Enter opens a deployment, **x** cancels one.
+
+   ![The Deployments screen: running and queued deployments first, then the latest ones](assets/screen-deployments.svg)
+
 5. **Security:** the result of Coolify's image vulnerability scans for every resource, worst first: status (update now, update available, no fix yet, check needed, ok, not checked), Coolify's counts of known exploited (KEV), critical, high and medium vulnerabilities, images to update, when it was checked, and what Coolify advises. Shows problems by default; **f** cycles through everything and each status. Enter opens the resource's scanned images and vulnerabilities (package, installed version, fixed version, EPSS, advisory link), filterable by "with a fix", "critical + high", "no fix yet" or KEV, and searchable.
+
+   ![The Security screen: resources with image vulnerabilities, worst first](assets/screen-security.svg)
+
 6. **Activity:** the team's audit log: who changed, deployed, restarted or cancelled what, from the web UI, the REST API, MCP or webhooks. By default it hides the MCP read calls (each read of an MCP tool is logged, so monitoring tools flood the log). **f** switches to everything or one source, **/** searches, Enter opens the event's resource or deployment. Values of fields that could hold secrets are hidden. Refreshes every 15 seconds.
+
+   ![The Activity screen: who changed, deployed or restarted what](assets/screen-activity.svg)
 
 Detail screens open on top of a screen; Esc goes back.
 
@@ -194,6 +212,8 @@ src/data/alerts.ts     "Needs attention" rules
 src/ui/                Ink components: App (screens + back stack + profile picker), Header, Footer, Help
 src/ui/screens/        Dashboard, Servers, Resources, Deployments, Security, Activity
 src/ui/views/          detail screens: ResourceDetail, Logs, DeploymentDetail (+ LogPane), VulnDetail
+scripts/screenshots.ts the images of this README, from sample data: `pnpm screenshots` redraws them
+.githooks/pre-commit   redraws the screenshots when a commit changes src/ (turned on by `pnpm install`)
 ```
 
 ## HTTP mode (`--serve`)

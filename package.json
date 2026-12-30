@@ -17,7 +17,9 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "console": "node dist/cli.js",
-    "serve": "tsx src/cli.tsx --serve"
+    "serve": "tsx src/cli.tsx --serve",
+    "screenshots": "tsx scripts/screenshots.ts",
+    "prepare": "git config core.hooksPath .githooks || exit 0"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

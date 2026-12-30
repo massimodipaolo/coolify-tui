@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1136.8 592" width="1136.8" height="592" role="img" aria-label="coolify-tui, resources screen with sample data" font-family="ui-monospace,'Cascadia Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14">
+<rect width="1136.8" height="592" rx="10" fill="#0C0C0C"/>
+<path fill="#1F1F1F" d="M0 34V10a10 10 0 0 1 10-10H1126.8a10 10 0 0 1 10 10V34z"/>
+<circle cx="20" cy="17" r="6" fill="#FF5F57"/><circle cx="40" cy="17" r="6" fill="#FEBC2E"/><circle cx="60" cy="17" r="6" fill="#28C840"/>
+<text x="568.4" y="22" text-anchor="middle" font-size="12.5" fill="#CCCCCC" opacity=".7">coolify-tui</text>
+<path fill="rgb(163,145,255)" d="M14 42h109.4v20h-109.4z"/>
+<text x="22.4" y="56.5" fill="#0C0C0C" font-weight="700" textLength="92.4" lengthAdjust="spacingAndGlyphs">(•&gt; COOLIFY</text>
+<text x="131.6" y="56.5" fill="#CCCCCC" font-weight="700" textLength="42" lengthAdjust="spacingAndGlyphs">4.1.0</text>
+<text x="182" y="56.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="198.8" y="56.5" fill="#CCCCCC" textLength="33.6" lengthAdjust="spacingAndGlyphs">Acme</text>
+<text x="240.8" y="56.5" fill="#CCCCCC" opacity=".6" textLength="176.4" lengthAdjust="spacingAndGlyphs">│ coolify.example.com</text>
+<text x="912.8" y="56.5" fill="#CCCCCC" opacity=".6" textLength="117.6" lengthAdjust="spacingAndGlyphs">updated 4s ago</text>
+<text x="1047.2" y="56.5" fill="#CCCCCC" opacity=".6" textLength="67.2" lengthAdjust="spacingAndGlyphs">14:32:10</text>
+<text x="22.4" y="76.5" fill="#CCCCCC" opacity=".6" textLength="58.8" lengthAdjust="spacingAndGlyphs">Servers</text>
+<text x="89.6" y="76.5" fill="#4EC94E" font-weight="700" textLength="25.2" lengthAdjust="spacingAndGlyphs">4/4</text>
+<text x="123.2" y="76.5" fill="#CCCCCC" opacity=".6" textLength="16.8" lengthAdjust="spacingAndGlyphs">up</text>
+<text x="156.8" y="76.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="182" y="76.5" fill="#CCCCCC" opacity=".6" textLength="75.6" lengthAdjust="spacingAndGlyphs">Resources</text>
+<text x="266" y="76.5" fill="#CCCCCC" font-weight="700" textLength="16.8" lengthAdjust="spacingAndGlyphs">14</text>
+<text x="282.8" y="76.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">:</text>
+<text x="299.6" y="76.5" fill="#4EC94E" textLength="84" lengthAdjust="spacingAndGlyphs">13 running</text>
+<text x="383.6" y="76.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">,</text>
+<text x="400.4" y="76.5" fill="#E74856" textLength="50.4" lengthAdjust="spacingAndGlyphs">1 down</text>
+<text x="467.6" y="76.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="492.8" y="76.5" fill="#CCCCCC" opacity=".6" textLength="92.4" lengthAdjust="spacingAndGlyphs">Deployments</text>
+<text x="593.6" y="76.5" fill="#4CC9D9" textLength="84" lengthAdjust="spacingAndGlyphs">1 building</text>
+<text x="677.6" y="76.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">,</text>
+<text x="694.4" y="76.5" fill="#CCCCCC" textLength="67.2" lengthAdjust="spacingAndGlyphs">1 queued</text>
+<text x="778.4" y="76.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="803.6" y="76.5" fill="#CCCCCC" opacity=".6" textLength="84" lengthAdjust="spacingAndGlyphs">Failed 24h</text>
+<text x="896" y="76.5" fill="#E5C454" textLength="8.4" lengthAdjust="spacingAndGlyphs">1</text>
+<text x="921.2" y="76.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="946.4" y="76.5" fill="#CCCCCC" opacity=".6" textLength="75.6" lengthAdjust="spacingAndGlyphs">Disk ≥80%</text>
+<text x="1030.4" y="76.5" fill="#E5C454" textLength="8.4" lengthAdjust="spacingAndGlyphs">1</text>
+<text x="1055.6" y="76.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="1080.8" y="76.5" fill="#CCCCCC" opacity=".6" textLength="42" lengthAdjust="spacingAndGlyphs">Vuln…</text>
+<text x="30.8" y="96.5" fill="#CCCCCC" opacity=".6" textLength="92.4" lengthAdjust="spacingAndGlyphs">1 Dashboard</text>
+<text x="148.4" y="96.5" fill="#CCCCCC" opacity=".6" textLength="75.6" lengthAdjust="spacingAndGlyphs">2 Servers</text>
+<path fill="#CCCCCC" d="M240.8 82h109.4v20h-109.4z"/>
+<text x="249.2" y="96.5" fill="#0C0C0C" font-weight="700" textLength="92.4" lengthAdjust="spacingAndGlyphs">3 Resources</text>
+<text x="366.8" y="96.5" fill="#CCCCCC" opacity=".6" textLength="109.2" lengthAdjust="spacingAndGlyphs">4 Deployments</text>
+<text x="501.2" y="96.5" fill="#CCCCCC" opacity=".6" textLength="84" lengthAdjust="spacingAndGlyphs">5 Security</text>
+<text x="610.4" y="96.5" fill="#CCCCCC" opacity=".6" textLength="84" lengthAdjust="spacingAndGlyphs">6 Activity</text>
+<text x="719.6" y="96.5" fill="#CCCCCC" opacity=".6" textLength="142.8" lengthAdjust="spacingAndGlyphs">Tab next · ? help</text>
+<path fill="#CCCCCC" opacity=".6" d="M14 112h1108.8v1h-1108.8z"/>
+<text x="22.4" y="136.5" fill="#CCCCCC" opacity=".6" textLength="50.4" lengthAdjust="spacingAndGlyphs">Server</text>
+<text x="81.2" y="136.5" fill="#CCCCCC" textLength="25.2" lengthAdjust="spacingAndGlyphs">all</text>
+<text x="123.2" y="136.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="148.4" y="136.5" fill="#CCCCCC" opacity=".6" textLength="50.4" lengthAdjust="spacingAndGlyphs">Filter</text>
+<text x="207.2" y="136.5" fill="#CCCCCC" textLength="8.4" lengthAdjust="spacingAndGlyphs">—</text>
+<text x="232.4" y="136.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="257.6" y="136.5" fill="#CCCCCC" opacity=".6" textLength="42" lengthAdjust="spacingAndGlyphs">Group</text>
+<text x="308" y="136.5" fill="#CCCCCC" textLength="50.4" lengthAdjust="spacingAndGlyphs">server</text>
+<text x="375.2" y="136.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="400.4" y="136.5" fill="#CCCCCC" opacity=".6" textLength="33.6" lengthAdjust="spacingAndGlyphs">Sort</text>
+<text x="442.4" y="136.5" fill="#CCCCCC" textLength="50.4" lengthAdjust="spacingAndGlyphs">name ▲</text>
+<text x="509.6" y="136.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="534.8" y="136.5" fill="#CCCCCC" opacity=".6" textLength="58.8" lengthAdjust="spacingAndGlyphs">Showing</text>
+<text x="602" y="136.5" fill="#CCCCCC" textLength="42" lengthAdjust="spacingAndGlyphs">14/14</text>
+<text x="660.8" y="136.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="686" y="136.5" fill="#CCCCCC" opacity=".6" textLength="58.8" lengthAdjust="spacingAndGlyphs">Flagged</text>
+<text x="753.2" y="136.5" fill="#CCCCCC" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text x="56" y="156.5" fill="#4CC9D9" font-weight="700" textLength="42" lengthAdjust="spacingAndGlyphs">NAME▲</text>
+<text x="366.8" y="156.5" fill="#CCCCCC" opacity=".6" textLength="109.2" lengthAdjust="spacingAndGlyphs">PROJECT / ENV</text>
+<text x="610.4" y="156.5" fill="#CCCCCC" opacity=".6" textLength="33.6" lengthAdjust="spacingAndGlyphs">TYPE</text>
+<text x="711.2" y="156.5" fill="#CCCCCC" opacity=".6" textLength="50.4" lengthAdjust="spacingAndGlyphs">STATUS</text>
+<text x="887.6" y="156.5" fill="#CCCCCC" opacity=".6" textLength="50.4" lengthAdjust="spacingAndGlyphs">UPTIME</text>
+<text x="22.4" y="176.5" fill="#4CC9D9" font-weight="700" textLength="84" lengthAdjust="spacingAndGlyphs">▸ build-01</text>
+<text x="114.8" y="176.5" fill="#4CC9D9" opacity=".6" font-weight="700" textLength="25.2" lengthAdjust="spacingAndGlyphs">(2)</text>
+<path fill="rgb(53,47,86)" d="M14 182h697.4v20h-697.4z"/>
+<text x="22.4" y="196.5" fill="rgb(255,255,255)" textLength="75.6" lengthAdjust="spacingAndGlyphs">[ ] gitea</text>
+<text x="366.8" y="196.5" fill="rgb(255,255,255)" textLength="134.4" lengthAdjust="spacingAndGlyphs">Tools/production</text>
+<text x="610.4" y="196.5" fill="rgb(255,255,255)" textLength="58.8" lengthAdjust="spacingAndGlyphs">service</text>
+<path fill="rgb(53,47,86)" d="M711.2 182h143v20h-143z"/>
+<text x="711.2" y="196.5" fill="#4EC94E" textLength="126" lengthAdjust="spacingAndGlyphs">running:healthy</text>
+<path fill="rgb(53,47,86)" d="M854 182h75.8v20h-75.8z"/>
+<text x="921.2" y="196.5" fill="rgb(255,255,255)" textLength="8.4" lengthAdjust="spacingAndGlyphs">—</text>
+<path fill="rgb(53,47,86)" d="M929.6 182h8.6v20h-8.6z"/>
+<path fill="rgb(53,47,86)" d="M938 182h8.6v20h-8.6z"/>
+<path fill="rgb(53,47,86)" d="M946.4 182h176.6v20h-176.6z"/>
+<text x="22.4" y="216.5" fill="#CCCCCC" textLength="100.8" lengthAdjust="spacingAndGlyphs">[ ] registry</text>
+<text x="366.8" y="216.5" fill="#CCCCCC" opacity=".6" textLength="134.4" lengthAdjust="spacingAndGlyphs">Tools/production</text>
+<text x="610.4" y="216.5" fill="#CCCCCC" opacity=".6" textLength="58.8" lengthAdjust="spacingAndGlyphs">service</text>
+<text x="711.2" y="216.5" fill="#4EC94E" textLength="126" lengthAdjust="spacingAndGlyphs">running:healthy</text>
+<text x="921.2" y="216.5" fill="#CCCCCC" textLength="8.4" lengthAdjust="spacingAndGlyphs">—</text>
+<text x="22.4" y="236.5" fill="#4CC9D9" font-weight="700" textLength="58.8" lengthAdjust="spacingAndGlyphs">▸ db-01</text>
+<text x="89.6" y="236.5" fill="#4CC9D9" opacity=".6" font-weight="700" textLength="25.2" lengthAdjust="spacingAndGlyphs">(3)</text>
+<text x="22.4" y="256.5" fill="#CCCCCC" textLength="176.4" lengthAdjust="spacingAndGlyphs">[ ] events-clickhouse</text>
+<text x="366.8" y="256.5" fill="#CCCCCC" opacity=".6" textLength="168" lengthAdjust="spacingAndGlyphs">Analytics/production</text>
+<text x="610.4" y="256.5" fill="#CCCCCC" opacity=".6" textLength="84" lengthAdjust="spacingAndGlyphs">clickhouse</text>
+<text x="711.2" y="256.5" fill="#4EC94E" textLength="126" lengthAdjust="spacingAndGlyphs">running:healthy</text>
+<text x="921.2" y="256.5" fill="#CCCCCC" textLength="8.4" lengthAdjust="spacingAndGlyphs">—</text>
+<text x="22.4" y="276.5" fill="#CCCCCC" textLength="142.8" lengthAdjust="spacingAndGlyphs">[ ] shop-postgres</text>
+<text x="366.8" y="276.5" fill="#CCCCCC" opacity=".6" textLength="126" lengthAdjust="spacingAndGlyphs">Shop/production</text>
+<text x="610.4" y="276.5" fill="#CCCCCC" opacity=".6" textLength="84" lengthAdjust="spacingAndGlyphs">postgresql</text>
+<text x="711.2" y="276.5" fill="#4EC94E" textLength="126" lengthAdjust="spacingAndGlyphs">running:healthy</text>
+<text x="921.2" y="276.5" fill="#CCCCCC" textLength="8.4" lengthAdjust="spacingAndGlyphs">—</text>
+<text x="22.4" y="296.5" fill="#CCCCCC" textLength="117.6" lengthAdjust="spacingAndGlyphs">[ ] shop-redis</text>
+<text x="366.8" y="296.5" fill="#CCCCCC" opacity=".6" textLength="126" lengthAdjust="spacingAndGlyphs">Shop/production</text>
+<text x="610.4" y="296.5" fill="#CCCCCC" opacity=".6" textLength="42" lengthAdjust="spacingAndGlyphs">redis</text>
+<text x="711.2" y="296.5" fill="#4EC94E" textLength="126" lengthAdjust="spacingAndGlyphs">running:healthy</text>
+<text x="921.2" y="296.5" fill="#CCCCCC" textLength="8.4" lengthAdjust="spacingAndGlyphs">—</text>
+<text x="22.4" y="316.5" fill="#4CC9D9" font-weight="700" textLength="67.2" lengthAdjust="spacingAndGlyphs">▸ web-01</text>
+<text x="98" y="316.5" fill="#4CC9D9" opacity=".6" font-weight="700" textLength="25.2" lengthAdjust="spacingAndGlyphs">(5)</text>
+<text x="22.4" y="336.5" fill="#CCCCCC" textLength="67.2" lengthAdjust="spacingAndGlyphs">[ ] blog</text>
+<text x="366.8" y="336.5" fill="#CCCCCC" opacity=".6" textLength="126" lengthAdjust="spacingAndGlyphs">Blog/production</text>
+<text x="610.4" y="336.5" fill="#CCCCCC" opacity=".6" textLength="92.4" lengthAdjust="spacingAndGlyphs">application</text>
+<text x="711.2" y="336.5" fill="#4EC94E" textLength="126" lengthAdjust="spacingAndGlyphs">running:healthy</text>
+<text x="879.2" y="336.5" fill="#CCCCCC" textLength="50.4" lengthAdjust="spacingAndGlyphs">19d 0h</text>
+<text x="22.4" y="356.5" fill="#CCCCCC" textLength="100.8" lengthAdjust="spacingAndGlyphs">[ ] shop-api</text>
+<text x="366.8" y="356.5" fill="#CCCCCC" opacity=".6" textLength="126" lengthAdjust="spacingAndGlyphs">Shop/production</text>
+<text x="610.4" y="356.5" fill="#CCCCCC" opacity=".6" textLength="92.4" lengthAdjust="spacingAndGlyphs">application</text>
+<text x="711.2" y="356.5" fill="#4EC94E" textLength="126" lengthAdjust="spacingAndGlyphs">running:healthy</text>
+<text x="887.6" y="356.5" fill="#CCCCCC" textLength="42" lengthAdjust="spacingAndGlyphs">2d 4h</text>
+<text x="22.4" y="376.5" fill="#CCCCCC" textLength="100.8" lengthAdjust="spacingAndGlyphs">[ ] shop-web</text>
+<text x="366.8" y="376.5" fill="#CCCCCC" opacity=".6" textLength="126" lengthAdjust="spacingAndGlyphs">Shop/production</text>
+<text x="610.4" y="376.5" fill="#CCCCCC" opacity=".6" textLength="92.4" lengthAdjust="spacingAndGlyphs">application</text>
+<text x="711.2" y="376.5" fill="#4EC94E" textLength="126" lengthAdjust="spacingAndGlyphs">running:healthy</text>
+<text x="904.4" y="376.5" fill="#CCCCCC" textLength="25.2" lengthAdjust="spacingAndGlyphs">26m</text>
+<text x="22.4" y="396.5" fill="#CCCCCC" textLength="126" lengthAdjust="spacingAndGlyphs">[ ] shop-worker</text>
+<text x="366.8" y="396.5" fill="#CCCCCC" opacity=".6" textLength="126" lengthAdjust="spacingAndGlyphs">Shop/production</text>
+<text x="610.4" y="396.5" fill="#CCCCCC" opacity=".6" textLength="92.4" lengthAdjust="spacingAndGlyphs">application</text>
+<text x="711.2" y="396.5" fill="#4EC94E" textLength="126" lengthAdjust="spacingAndGlyphs">running:healthy</text>
+<text x="887.6" y="396.5" fill="#CCCCCC" textLength="42" lengthAdjust="spacingAndGlyphs">3h 0m</text>
+<text x="929.6" y="396.5" fill="#E5C454" textLength="8.4" lengthAdjust="spacingAndGlyphs">↻</text>
+<text x="22.4" y="416.5" fill="#CCCCCC" textLength="75.6" lengthAdjust="spacingAndGlyphs">[ ] umami</text>
+<text x="366.8" y="416.5" fill="#CCCCCC" opacity=".6" textLength="168" lengthAdjust="spacingAndGlyphs">Analytics/production</text>
+<text x="610.4" y="416.5" fill="#CCCCCC" opacity=".6" textLength="58.8" lengthAdjust="spacingAndGlyphs">service</text>
+<text x="711.2" y="416.5" fill="#4EC94E" textLength="126" lengthAdjust="spacingAndGlyphs">running:healthy</text>
+<text x="921.2" y="416.5" fill="#CCCCCC" textLength="8.4" lengthAdjust="spacingAndGlyphs">—</text>
+<text x="22.4" y="436.5" fill="#4CC9D9" font-weight="700" textLength="67.2" lengthAdjust="spacingAndGlyphs">▸ web-02</text>
+<text x="98" y="436.5" fill="#4CC9D9" opacity=".6" font-weight="700" textLength="25.2" lengthAdjust="spacingAndGlyphs">(4)</text>
+<text x="22.4" y="456.5" fill="#CCCCCC" textLength="67.2" lengthAdjust="spacingAndGlyphs">[ ] docs</text>
+<text x="366.8" y="456.5" fill="#CCCCCC" opacity=".6" textLength="126" lengthAdjust="spacingAndGlyphs">Docs/production</text>
+<text x="610.4" y="456.5" fill="#CCCCCC" opacity=".6" textLength="92.4" lengthAdjust="spacingAndGlyphs">application</text>
+<text x="711.2" y="456.5" fill="#4EC94E" textLength="126" lengthAdjust="spacingAndGlyphs">running:healthy</text>
+<text x="887.6" y="456.5" fill="#CCCCCC" textLength="42" lengthAdjust="spacingAndGlyphs">8d 0h</text>
+<text x="22.4" y="476.5" fill="#CCCCCC" textLength="142.8" lengthAdjust="spacingAndGlyphs">[ ] image-resizer</text>
+<text x="366.8" y="476.5" fill="#CCCCCC" opacity=".6" textLength="134.4" lengthAdjust="spacingAndGlyphs">Tools/production</text>
+<text x="610.4" y="476.5" fill="#CCCCCC" opacity=".6" textLength="92.4" lengthAdjust="spacingAndGlyphs">application</text>
+<text x="711.2" y="476.5" fill="#E74856" textLength="134.4" lengthAdjust="spacingAndGlyphs">exited:unhealthy</text>
+<text x="921.2" y="476.5" fill="#CCCCCC" textLength="8.4" lengthAdjust="spacingAndGlyphs">—</text>
+<text x="22.4" y="496.5" fill="#CCCCCC" textLength="100.8" lengthAdjust="spacingAndGlyphs">[ ] shop-web</text>
+<text x="366.8" y="496.5" fill="#CCCCCC" opacity=".6" textLength="100.8" lengthAdjust="spacingAndGlyphs">Shop/staging</text>
+<text x="610.4" y="496.5" fill="#CCCCCC" opacity=".6" textLength="92.4" lengthAdjust="spacingAndGlyphs">application</text>
+<text x="711.2" y="496.5" fill="#4EC94E" textLength="126" lengthAdjust="spacingAndGlyphs">running:healthy</text>
+<text x="887.6" y="496.5" fill="#CCCCCC" textLength="42" lengthAdjust="spacingAndGlyphs">5h 0m</text>
+<text x="22.4" y="516.5" fill="#CCCCCC" textLength="126" lengthAdjust="spacingAndGlyphs">[ ] uptime-kuma</text>
+<text x="366.8" y="516.5" fill="#CCCCCC" opacity=".6" textLength="134.4" lengthAdjust="spacingAndGlyphs">Tools/production</text>
+<text x="610.4" y="516.5" fill="#CCCCCC" opacity=".6" textLength="58.8" lengthAdjust="spacingAndGlyphs">service</text>
+<text x="711.2" y="516.5" fill="#4EC94E" textLength="126" lengthAdjust="spacingAndGlyphs">running:healthy</text>
+<text x="921.2" y="516.5" fill="#CCCCCC" textLength="8.4" lengthAdjust="spacingAndGlyphs">—</text>
+<path fill="#CCCCCC" opacity=".6" d="M14 532h1108.8v1h-1108.8z"/>
+<text x="22.4" y="576.5" fill="#CCCCCC" opacity=".6" textLength="1100.4" lengthAdjust="spacingAndGlyphs">⏎ details · l logs · space flag · a all · / filter · g group · &lt; &gt; sort · I reverse · Esc clear · u refresh · 1-6/Tab screens · ? …</text>
+</svg>

@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1136.8 512" width="1136.8" height="512" role="img" aria-label="coolify-tui, dashboard screen with sample data" font-family="ui-monospace,'Cascadia Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14">
+<rect width="1136.8" height="512" rx="10" fill="#0C0C0C"/>
+<path fill="#1F1F1F" d="M0 34V10a10 10 0 0 1 10-10H1126.8a10 10 0 0 1 10 10V34z"/>
+<circle cx="20" cy="17" r="6" fill="#FF5F57"/><circle cx="40" cy="17" r="6" fill="#FEBC2E"/><circle cx="60" cy="17" r="6" fill="#28C840"/>
+<text x="568.4" y="22" text-anchor="middle" font-size="12.5" fill="#CCCCCC" opacity=".7">coolify-tui</text>
+<path fill="rgb(163,145,255)" d="M14 42h109.4v20h-109.4z"/>
+<text x="22.4" y="56.5" fill="#0C0C0C" font-weight="700" textLength="92.4" lengthAdjust="spacingAndGlyphs">(•&gt; COOLIFY</text>
+<text x="131.6" y="56.5" fill="#CCCCCC" font-weight="700" textLength="42" lengthAdjust="spacingAndGlyphs">4.1.0</text>
+<text x="182" y="56.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="198.8" y="56.5" fill="#CCCCCC" textLength="33.6" lengthAdjust="spacingAndGlyphs">Acme</text>
+<text x="240.8" y="56.5" fill="#CCCCCC" opacity=".6" textLength="176.4" lengthAdjust="spacingAndGlyphs">│ coolify.example.com</text>
+<text x="912.8" y="56.5" fill="#CCCCCC" opacity=".6" textLength="117.6" lengthAdjust="spacingAndGlyphs">updated 4s ago</text>
+<text x="1047.2" y="56.5" fill="#CCCCCC" opacity=".6" textLength="67.2" lengthAdjust="spacingAndGlyphs">14:32:10</text>
+<text x="22.4" y="76.5" fill="#CCCCCC" opacity=".6" textLength="58.8" lengthAdjust="spacingAndGlyphs">Servers</text>
+<text x="89.6" y="76.5" fill="#4EC94E" font-weight="700" textLength="25.2" lengthAdjust="spacingAndGlyphs">4/4</text>
+<text x="123.2" y="76.5" fill="#CCCCCC" opacity=".6" textLength="16.8" lengthAdjust="spacingAndGlyphs">up</text>
+<text x="156.8" y="76.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="182" y="76.5" fill="#CCCCCC" opacity=".6" textLength="75.6" lengthAdjust="spacingAndGlyphs">Resources</text>
+<text x="266" y="76.5" fill="#CCCCCC" font-weight="700" textLength="16.8" lengthAdjust="spacingAndGlyphs">14</text>
+<text x="282.8" y="76.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">:</text>
+<text x="299.6" y="76.5" fill="#4EC94E" textLength="84" lengthAdjust="spacingAndGlyphs">13 running</text>
+<text x="383.6" y="76.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">,</text>
+<text x="400.4" y="76.5" fill="#E74856" textLength="50.4" lengthAdjust="spacingAndGlyphs">1 down</text>
+<text x="467.6" y="76.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="492.8" y="76.5" fill="#CCCCCC" opacity=".6" textLength="92.4" lengthAdjust="spacingAndGlyphs">Deployments</text>
+<text x="593.6" y="76.5" fill="#4CC9D9" textLength="84" lengthAdjust="spacingAndGlyphs">1 building</text>
+<text x="677.6" y="76.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">,</text>
+<text x="694.4" y="76.5" fill="#CCCCCC" textLength="67.2" lengthAdjust="spacingAndGlyphs">1 queued</text>
+<text x="778.4" y="76.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="803.6" y="76.5" fill="#CCCCCC" opacity=".6" textLength="84" lengthAdjust="spacingAndGlyphs">Failed 24h</text>
+<text x="896" y="76.5" fill="#E5C454" textLength="8.4" lengthAdjust="spacingAndGlyphs">1</text>
+<text x="921.2" y="76.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="946.4" y="76.5" fill="#CCCCCC" opacity=".6" textLength="75.6" lengthAdjust="spacingAndGlyphs">Disk ≥80%</text>
+<text x="1030.4" y="76.5" fill="#E5C454" textLength="8.4" lengthAdjust="spacingAndGlyphs">1</text>
+<text x="1055.6" y="76.5" fill="#CCCCCC" opacity=".6" textLength="8.4" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="1080.8" y="76.5" fill="#CCCCCC" opacity=".6" textLength="42" lengthAdjust="spacingAndGlyphs">Vuln…</text>
+<path fill="#CCCCCC" d="M22.4 82h109.4v20h-109.4z"/>
+<text x="30.8" y="96.5" fill="#0C0C0C" font-weight="700" textLength="92.4" lengthAdjust="spacingAndGlyphs">1 Dashboard</text>
+<text x="148.4" y="96.5" fill="#CCCCCC" opacity=".6" textLength="75.6" lengthAdjust="spacingAndGlyphs">2 Servers</text>
+<text x="249.2" y="96.5" fill="#CCCCCC" opacity=".6" textLength="92.4" lengthAdjust="spacingAndGlyphs">3 Resources</text>
+<text x="366.8" y="96.5" fill="#CCCCCC" opacity=".6" textLength="109.2" lengthAdjust="spacingAndGlyphs">4 Deployments</text>
+<text x="501.2" y="96.5" fill="#CCCCCC" opacity=".6" textLength="84" lengthAdjust="spacingAndGlyphs">5 Security</text>
+<text x="610.4" y="96.5" fill="#CCCCCC" opacity=".6" textLength="84" lengthAdjust="spacingAndGlyphs">6 Activity</text>
+<text x="719.6" y="96.5" fill="#CCCCCC" opacity=".6" textLength="142.8" lengthAdjust="spacingAndGlyphs">Tab next · ? help</text>
+<path fill="#CCCCCC" opacity=".6" d="M14 112h1108.8v1h-1108.8z"/>
+<text x="39.2" y="136.5" fill="#4CC9D9" font-weight="700" textLength="58.8" lengthAdjust="spacingAndGlyphs">SERVER▲</text>
+<text x="249.2" y="136.5" fill="#CCCCCC" opacity=".6" textLength="58.8" lengthAdjust="spacingAndGlyphs">CPU 24h</text>
+<text x="400.4" y="136.5" fill="#CCCCCC" opacity=".6" textLength="58.8" lengthAdjust="spacingAndGlyphs">MEM 24h</text>
+<text x="551.6" y="136.5" fill="#CCCCCC" opacity=".6" textLength="67.2" lengthAdjust="spacingAndGlyphs">DISK 24h</text>
+<text x="728" y="136.5" fill="#CCCCCC" opacity=".6" textLength="33.6" lengthAdjust="spacingAndGlyphs">FREE</text>
+<text x="778.4" y="136.5" fill="#CCCCCC" opacity=".6" textLength="33.6" lengthAdjust="spacingAndGlyphs">LOAD</text>
+<text x="820.4" y="136.5" fill="#CCCCCC" opacity=".6" textLength="42" lengthAdjust="spacingAndGlyphs">PROXY</text>
+<text x="904.4" y="136.5" fill="#CCCCCC" opacity=".6" textLength="25.2" lengthAdjust="spacingAndGlyphs">RES</text>
+<text x="971.6" y="136.5" fill="#CCCCCC" opacity=".6" textLength="100.8" lengthAdjust="spacingAndGlyphs">LAST CLEANUP</text>
+<path fill="rgb(53,47,86)" d="M14 142h25.4v20h-25.4z"/>
+<text x="22.4" y="156.5" fill="#4EC94E" textLength="8.4" lengthAdjust="spacingAndGlyphs">●</text>
+<path fill="rgb(53,47,86)" d="M39.2 142h201.8v20h-201.8z"/>
+<text x="39.2" y="156.5" fill="rgb(255,255,255)" font-weight="700" textLength="67.2" lengthAdjust="spacingAndGlyphs">build-01</text>
+<path fill="rgb(53,47,86)" d="M240.8 142h8.6v20h-8.6z"/>
+<path fill="rgb(53,47,86)" d="M249.2 142h33.8v20h-33.8z"/>
+<text x="257.6" y="156.5" fill="#4EC94E" textLength="25.2" lengthAdjust="spacingAndGlyphs">71%</text>
+<path fill="rgb(53,47,86)" d="M282.8 142h8.6v20h-8.6z"/>
+<path fill="rgb(53,47,86)" d="M291.2 142h101v20h-101z"/>
+<path fill="#4EC94E" opacity=".6" d="M291.2 159v-15h8.4v15zM299.6 159v-13.13h8.4v13.13zM308 159v-13.13h8.4v13.13zM316.4 159v-5.63h8.4v5.63zM324.8 159v-9.38h8.4v9.38zM333.2 159v-9.38h8.4v9.38zM341.6 159v-13.13h8.4v13.13zM350 159v-15h8.4v15zM358.4 159v-13.13h8.4v13.13zM366.8 159v-13.13h8.4v13.13zM375.2 159v-7.5h8.4v7.5zM383.6 159v-9.38h8.4v9.38z"/>
+<path fill="rgb(53,47,86)" d="M392 142h8.6v20h-8.6z"/>
+<path fill="rgb(53,47,86)" d="M400.4 142h33.8v20h-33.8z"/>
+<text x="408.8" y="156.5" fill="#4EC94E" textLength="25.2" lengthAdjust="spacingAndGlyphs">58%</text>
+<path fill="rgb(53,47,86)" d="M434 142h8.6v20h-8.6z"/>
+<path fill="rgb(53,47,86)" d="M442.4 142h101v20h-101z"/>
+<path fill="#4EC94E" opacity=".6" d="M442.4 159v-9.38h8.4v9.38zM450.8 159v-9.38h8.4v9.38zM459.2 159v-9.38h8.4v9.38zM467.6 159v-9.38h8.4v9.38zM476 159v-9.38h8.4v9.38zM484.4 159v-11.25h8.4v11.25zM492.8 159v-9.38h8.4v9.38zM501.2 159v-9.38h8.4v9.38zM509.6 159v-9.38h8.4v9.38zM518 159v-9.38h8.4v9.38zM526.4 159v-9.38h8.4v9.38zM534.8 159v-9.38h8.4v9.38z"/>
+<path fill="rgb(53,47,86)" d="M543.2 142h8.6v20h-8.6z"/>
+<path fill="rgb(53,47,86)" d="M551.6 142h33.8v20h-33.8z"/>
+<text x="560" y="156.5" fill="#4EC94E" textLength="25.2" lengthAdjust="spacingAndGlyphs">64%</text>
+<path fill="rgb(53,47,86)" d="M585.2 142h8.6v20h-8.6z"/>
+<path fill="rgb(53,47,86)" d="M593.6 142h101v20h-101z"/>
+<path fill="#4EC94E" opacity=".6" d="M593.6 159v-9.38h8.4v9.38zM602 159v-11.25h8.4v11.25zM610.4 159v-11.25h8.4v11.25zM618.8 159v-11.25h8.4v11.25zM627.2 159v-11.25h8.4v11.25zM635.6 159v-9.38h8.4v9.38zM644 159v-9.38h8.4v9.38zM652.4 159v-9.38h8.4v9.38zM660.8 159v-9.38h8.4v9.38zM669.2 159v-11.25h8.4v11.25zM677.6 159v-11.25h8.4v11.25zM686 159v-11.25h8.4v11.25z"/>
+<path fill="rgb(53,47,86)" d="M694.4 142h126.2v20h-126.2z"/>
+<text x="719.6" y="156.5" fill="rgb(255,255,255)" textLength="42" lengthAdjust="spacingAndGlyphs">62 GB</text>
+<text x="778.4" y="156.5" fill="rgb(255,255,255)" textLength="33.6" lengthAdjust="spacingAndGlyphs">5.12</text>
+<path fill="rgb(53,47,86)" d="M820.4 142h75.8v20h-75.8z"/>
+<text x="820.4" y="156.5" fill="#4EC94E" textLength="75.6" lengthAdjust="spacingAndGlyphs">● running</text>
+<path fill="rgb(53,47,86)" d="M896 142h33.8v20h-33.8z"/>
+<text x="921.2" y="156.5" fill="rgb(255,255,255)" textLength="8.4" lengthAdjust="spacingAndGlyphs">2</text>
+<path fill="rgb(53,47,86)" d="M929.6 142h42.2v20h-42.2z"/>
+<path fill="rgb(53,47,86)" d="M971.6 142h143v20h-143z"/>
+<text x="971.6" y="156.5" fill="rgb(255,255,255)" opacity=".6" textLength="109.2" lengthAdjust="spacingAndGlyphs">11:32 81%→62%</text>
+<path fill="rgb(53,47,86)" d="M1114.4 142h8.6v20h-8.6z"/>
+<text x="22.4" y="176.5" fill="#4EC94E" textLength="8.4" lengthAdjust="spacingAndGlyphs">●</text>
+<text x="39.2" y="176.5" fill="#CCCCCC" font-weight="700" textLength="42" lengthAdjust="spacingAndGlyphs">db-01</text>
+<text x="257.6" y="176.5" fill="#4EC94E" textLength="25.2" lengthAdjust="spacingAndGlyphs">18%</text>
+<path fill="#4EC94E" opacity=".6" d="M291.2 179v-3.75h8.4v3.75zM299.6 179v-3.75h8.4v3.75zM308 179v-3.75h8.4v3.75zM316.4 179v-3.75h8.4v3.75zM324.8 179v-3.75h8.4v3.75zM333.2 179v-3.75h8.4v3.75zM341.6 179v-5.63h8.4v5.63zM350 179v-3.75h8.4v3.75zM358.4 179v-3.75h8.4v3.75zM366.8 179v-3.75h8.4v3.75zM375.2 179v-3.75h8.4v3.75zM383.6 179v-3.75h8.4v3.75z"/>
+<text x="408.8" y="176.5" fill="#4EC94E" textLength="25.2" lengthAdjust="spacingAndGlyphs">74%</text>
+<path fill="#4EC94E" opacity=".6" d="M442.4 179v-11.25h8.4v11.25zM450.8 179v-11.25h8.4v11.25zM459.2 179v-11.25h8.4v11.25zM467.6 179v-11.25h8.4v11.25zM476 179v-13.13h8.4v13.13zM484.4 179v-11.25h8.4v11.25zM492.8 179v-11.25h8.4v11.25zM501.2 179v-11.25h8.4v11.25zM509.6 179v-11.25h8.4v11.25zM518 179v-11.25h8.4v11.25zM526.4 179v-11.25h8.4v11.25zM534.8 179v-11.25h8.4v11.25z"/>
+<text x="560" y="176.5" fill="#4EC94E" textLength="25.2" lengthAdjust="spacingAndGlyphs">47%</text>
+<path fill="#4EC94E" opacity=".6" d="M593.6 179v-7.5h8.4v7.5zM602 179v-7.5h8.4v7.5zM610.4 179v-7.5h8.4v7.5zM618.8 179v-7.5h8.4v7.5zM627.2 179v-7.5h8.4v7.5zM635.6 179v-7.5h8.4v7.5zM644 179v-7.5h8.4v7.5zM652.4 179v-7.5h8.4v7.5zM660.8 179v-7.5h8.4v7.5zM669.2 179v-7.5h8.4v7.5zM677.6 179v-7.5h8.4v7.5zM686 179v-7.5h8.4v7.5z"/>
+<text x="711.2" y="176.5" fill="#CCCCCC" textLength="50.4" lengthAdjust="spacingAndGlyphs">182 GB</text>
+<text x="778.4" y="176.5" fill="#CCCCCC" textLength="33.6" lengthAdjust="spacingAndGlyphs">0.86</text>
+<text x="820.4" y="176.5" fill="#4EC94E" textLength="75.6" lengthAdjust="spacingAndGlyphs">● running</text>
+<text x="921.2" y="176.5" fill="#CCCCCC" textLength="8.4" lengthAdjust="spacingAndGlyphs">3</text>
+<text x="971.6" y="176.5" fill="#CCCCCC" opacity=".6" textLength="109.2" lengthAdjust="spacingAndGlyphs">00:02 49%→46%</text>
+<text x="22.4" y="196.5" fill="#4EC94E" textLength="8.4" lengthAdjust="spacingAndGlyphs">●</text>
+<text x="39.2" y="196.5" fill="#CCCCCC" font-weight="700" textLength="50.4" lengthAdjust="spacingAndGlyphs">web-01</text>
+<text x="257.6" y="196.5" fill="#4EC94E" textLength="25.2" lengthAdjust="spacingAndGlyphs">34%</text>
+<path fill="#4EC94E" opacity=".6" d="M291.2 199v-7.5h8.4v7.5zM299.6 199v-3.75h8.4v3.75zM308 199v-3.75h8.4v3.75zM316.4 199v-7.5h8.4v7.5zM324.8 199v-5.63h8.4v5.63zM333.2 199v-9.38h8.4v9.38zM341.6 199v-7.5h8.4v7.5zM350 199v-5.63h8.4v5.63zM358.4 199v-5.63h8.4v5.63zM366.8 199v-3.75h8.4v3.75zM375.2 199v-7.5h8.4v7.5zM383.6 199v-5.63h8.4v5.63z"/>
+<text x="408.8" y="196.5" fill="#4EC94E" textLength="25.2" lengthAdjust="spacingAndGlyphs">61%</text>
+<path fill="#4EC94E" opacity=".6" d="M442.4 199v-9.38h8.4v9.38zM450.8 199v-9.38h8.4v9.38zM459.2 199v-9.38h8.4v9.38zM467.6 199v-11.25h8.4v11.25zM476 199v-11.25h8.4v11.25zM484.4 199v-9.38h8.4v9.38zM492.8 199v-9.38h8.4v9.38zM501.2 199v-9.38h8.4v9.38zM509.6 199v-9.38h8.4v9.38zM518 199v-11.25h8.4v11.25zM526.4 199v-11.25h8.4v11.25zM534.8 199v-11.25h8.4v11.25z"/>
+<text x="560" y="196.5" fill="#E5C454" textLength="25.2" lengthAdjust="spacingAndGlyphs">86%</text>
+<path fill="#E5C454" opacity=".6" d="M593.6 199v-13.13h8.4v13.13zM602 199v-13.13h8.4v13.13zM610.4 199v-13.13h8.4v13.13zM618.8 199v-13.13h8.4v13.13zM627.2 199v-13.13h8.4v13.13zM635.6 199v-13.13h8.4v13.13zM644 199v-13.13h8.4v13.13zM652.4 199v-13.13h8.4v13.13zM660.8 199v-13.13h8.4v13.13zM669.2 199v-13.13h8.4v13.13zM677.6 199v-13.13h8.4v13.13zM686 199v-13.13h8.4v13.13z"/>
+<text x="719.6" y="196.5" fill="#CCCCCC" textLength="42" lengthAdjust="spacingAndGlyphs">24 GB</text>
+<text x="778.4" y="196.5" fill="#CCCCCC" textLength="33.6" lengthAdjust="spacingAndGlyphs">1.42</text>
+<text x="820.4" y="196.5" fill="#4EC94E" textLength="75.6" lengthAdjust="spacingAndGlyphs">● running</text>
+<text x="921.2" y="196.5" fill="#CCCCCC" textLength="8.4" lengthAdjust="spacingAndGlyphs">5</text>
+<text x="971.6" y="196.5" fill="#CCCCCC" opacity=".6" textLength="109.2" lengthAdjust="spacingAndGlyphs">00:02 88%→84%</text>
+<text x="22.4" y="216.5" fill="#4EC94E" textLength="8.4" lengthAdjust="spacingAndGlyphs">●</text>
+<text x="39.2" y="216.5" fill="#CCCCCC" font-weight="700" textLength="50.4" lengthAdjust="spacingAndGlyphs">web-02</text>
+<text x="257.6" y="216.5" fill="#4EC94E" textLength="25.2" lengthAdjust="spacingAndGlyphs">22%</text>
+<path fill="#4EC94E" opacity=".6" d="M291.2 219v-3.75h8.4v3.75zM299.6 219v-3.75h8.4v3.75zM308 219v-5.63h8.4v5.63zM316.4 219v-5.63h8.4v5.63zM324.8 219v-5.63h8.4v5.63zM333.2 219v-5.63h8.4v5.63zM341.6 219v-3.75h8.4v3.75zM350 219v-3.75h8.4v3.75zM358.4 219v-3.75h8.4v3.75zM366.8 219v-5.63h8.4v5.63zM375.2 219v-5.63h8.4v5.63zM383.6 219v-5.63h8.4v5.63z"/>
+<text x="408.8" y="216.5" fill="#4EC94E" textLength="25.2" lengthAdjust="spacingAndGlyphs">49%</text>
+<path fill="#4EC94E" opacity=".6" d="M442.4 219v-9.38h8.4v9.38zM450.8 219v-9.38h8.4v9.38zM459.2 219v-9.38h8.4v9.38zM467.6 219v-9.38h8.4v9.38zM476 219v-7.5h8.4v7.5zM484.4 219v-7.5h8.4v7.5zM492.8 219v-7.5h8.4v7.5zM501.2 219v-7.5h8.4v7.5zM509.6 219v-9.38h8.4v9.38zM518 219v-9.38h8.4v9.38zM526.4 219v-9.38h8.4v9.38zM534.8 219v-7.5h8.4v7.5z"/>
+<text x="560" y="216.5" fill="#4EC94E" textLength="25.2" lengthAdjust="spacingAndGlyphs">53%</text>
+<path fill="#4EC94E" opacity=".6" d="M593.6 219v-9.38h8.4v9.38zM602 219v-9.38h8.4v9.38zM610.4 219v-9.38h8.4v9.38zM618.8 219v-9.38h8.4v9.38zM627.2 219v-9.38h8.4v9.38zM635.6 219v-9.38h8.4v9.38zM644 219v-9.38h8.4v9.38zM652.4 219v-9.38h8.4v9.38zM660.8 219v-9.38h8.4v9.38zM669.2 219v-9.38h8.4v9.38zM677.6 219v-9.38h8.4v9.38zM686 219v-9.38h8.4v9.38z"/>
+<text x="719.6" y="216.5" fill="#CCCCCC" textLength="42" lengthAdjust="spacingAndGlyphs">81 GB</text>
+<text x="778.4" y="216.5" fill="#CCCCCC" textLength="33.6" lengthAdjust="spacingAndGlyphs">0.73</text>
+<text x="820.4" y="216.5" fill="#4EC94E" textLength="75.6" lengthAdjust="spacingAndGlyphs">● running</text>
+<text x="921.2" y="216.5" fill="#CCCCCC" textLength="8.4" lengthAdjust="spacingAndGlyphs">4</text>
+<text x="938" y="216.5" fill="#E74856" textLength="16.8" lengthAdjust="spacingAndGlyphs">1✘</text>
+<text x="971.6" y="216.5" fill="#CCCCCC" opacity=".6" textLength="109.2" lengthAdjust="spacingAndGlyphs">00:02 58%→52%</text>
+<text x="22.4" y="256.5" fill="#CCCCCC" font-weight="700" textLength="126" lengthAdjust="spacingAndGlyphs">Needs attention</text>
+<text x="156.8" y="256.5" fill="#E74856" font-weight="700" textLength="25.2" lengthAdjust="spacingAndGlyphs">(8)</text>
+<text x="198.8" y="256.5" fill="#CCCCCC" opacity=".6" font-weight="700" textLength="8.4" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="224" y="256.5" fill="#CCCCCC" opacity=".6" font-weight="700" textLength="134.4" lengthAdjust="spacingAndGlyphs">⏎ opens the item</text>
+<text x="22.4" y="276.5" fill="#E74856" textLength="8.4" lengthAdjust="spacingAndGlyphs">✘</text>
+<text x="39.2" y="276.5" fill="#CCCCCC" font-weight="700" textLength="109.2" lengthAdjust="spacingAndGlyphs">image-resizer</text>
+<text x="400.4" y="276.5" fill="#E74856" textLength="134.4" lengthAdjust="spacingAndGlyphs">exited:unhealthy</text>
+<text x="761.6" y="276.5" fill="#CCCCCC" opacity=".6" textLength="210" lengthAdjust="spacingAndGlyphs">web-02 · Tools/production</text>
+<text x="22.4" y="296.5" fill="#E74856" textLength="8.4" lengthAdjust="spacingAndGlyphs">☣</text>
+<text x="39.2" y="296.5" fill="#CCCCCC" font-weight="700" textLength="42" lengthAdjust="spacingAndGlyphs">umami</text>
+<text x="400.4" y="296.5" fill="#E74856" textLength="294" lengthAdjust="spacingAndGlyphs">known exploited vulnerabilities (1)</text>
+<text x="761.6" y="296.5" fill="#CCCCCC" opacity=".6" textLength="67.2" lengthAdjust="spacingAndGlyphs">security</text>
+<text x="22.4" y="316.5" fill="#E5C454" textLength="8.4" lengthAdjust="spacingAndGlyphs">⛁</text>
+<text x="39.2" y="316.5" fill="#CCCCCC" font-weight="700" textLength="50.4" lengthAdjust="spacingAndGlyphs">web-01</text>
+<text x="400.4" y="316.5" fill="#E5C454" textLength="310.8" lengthAdjust="spacingAndGlyphs">disk 86% · last cleanup 00:02 88%→84%</text>
+<text x="761.6" y="316.5" fill="#CCCCCC" opacity=".6" textLength="50.4" lengthAdjust="spacingAndGlyphs">server</text>
+<text x="22.4" y="336.5" fill="#E5C454" textLength="8.4" lengthAdjust="spacingAndGlyphs">↻</text>
+<text x="39.2" y="336.5" fill="#CCCCCC" font-weight="700" textLength="92.4" lengthAdjust="spacingAndGlyphs">shop-worker</text>
+<text x="400.4" y="336.5" fill="#E5C454" textLength="285.6" lengthAdjust="spacingAndGlyphs">restarted by itself (crash) 3h ago</text>
+<text x="761.6" y="336.5" fill="#CCCCCC" opacity=".6" textLength="201.6" lengthAdjust="spacingAndGlyphs">web-01 · Shop/production</text>
+<text x="22.4" y="356.5" fill="#E5C454" textLength="8.4" lengthAdjust="spacingAndGlyphs">✘</text>
+<text x="39.2" y="356.5" fill="#CCCCCC" font-weight="700" textLength="109.2" lengthAdjust="spacingAndGlyphs">image-resizer</text>
+<text x="400.4" y="356.5" fill="#E5C454" textLength="201.6" lengthAdjust="spacingAndGlyphs">deployment failed 5h ago</text>
+<text x="761.6" y="356.5" fill="#CCCCCC" opacity=".6" textLength="50.4" lengthAdjust="spacingAndGlyphs">web-02</text>
+<text x="22.4" y="376.5" fill="#E5C454" textLength="8.4" lengthAdjust="spacingAndGlyphs">☣</text>
+<text x="39.2" y="376.5" fill="#CCCCCC" font-weight="700" textLength="176.4" lengthAdjust="spacingAndGlyphs">2 resources to update</text>
+<text x="400.4" y="376.5" fill="#E5C454" textLength="285.6" lengthAdjust="spacingAndGlyphs">image updates advised (3 critical)</text>
+<text x="761.6" y="376.5" fill="#CCCCCC" opacity=".6" textLength="67.2" lengthAdjust="spacingAndGlyphs">security</text>
+<text x="22.4" y="396.5" fill="#4CC9D9" textLength="8.4" lengthAdjust="spacingAndGlyphs">⚙</text>
+<text x="39.2" y="396.5" fill="#CCCCCC" font-weight="700" textLength="33.6" lengthAdjust="spacingAndGlyphs">docs</text>
+<text x="400.4" y="396.5" fill="#4CC9D9" textLength="243.6" lengthAdjust="spacingAndGlyphs">deployment queued since 14:31</text>
+<text x="761.6" y="396.5" fill="#CCCCCC" opacity=".6" textLength="50.4" lengthAdjust="spacingAndGlyphs">web-02</text>
+<text x="22.4" y="416.5" fill="#4CC9D9" textLength="8.4" lengthAdjust="spacingAndGlyphs">⚙</text>
+<text x="39.2" y="416.5" fill="#CCCCCC" font-weight="700" textLength="67.2" lengthAdjust="spacingAndGlyphs">shop-api</text>
+<text x="400.4" y="416.5" fill="#4CC9D9" textLength="285.6" lengthAdjust="spacingAndGlyphs">deployment in progress since 14:30</text>
+<text x="761.6" y="416.5" fill="#CCCCCC" opacity=".6" textLength="50.4" lengthAdjust="spacingAndGlyphs">web-01</text>
+<path fill="#CCCCCC" opacity=".6" d="M14 452h1108.8v1h-1108.8z"/>
+<text x="22.4" y="496.5" fill="#CCCCCC" opacity=".6" textLength="1066.8" lengthAdjust="spacingAndGlyphs">↑↓ move · ⏎ open · C M D F L N sort by cpu/mem/disk/free/load/name · &lt; &gt; I sort · u refresh · 1-6/Tab screens · ? help · q quit</text>
+</svg>
