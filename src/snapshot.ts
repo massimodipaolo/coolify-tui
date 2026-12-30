@@ -172,7 +172,7 @@ export interface CheckResult {
   summary: string;
 }
 
-/** What --check and the HTTP /check report: alerts (not the info ones) and load errors. */
+/** What --check reports: alerts (not the info ones) and load errors. */
 export function checkResult(s: State, now = Date.now()): CheckResult {
   const alerts = computeAlerts(s, now).filter((a) => a.level !== 'info');
   const errors = alerts.filter((a) => a.level === 'error').length;

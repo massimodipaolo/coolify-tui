@@ -113,6 +113,14 @@ describe('servers', () => {
     await press('2', KEY.end);
     await sees('IP 192.0.2.14', 'proxy traefik running', 'Ubuntu 24.04 LTS', 'daily at 00:00', 'keeps rollback images', '58%→52%', 'image-resizer', 'shop.example.com');
   });
+  it.each([['0 * * * *', 'hourly'], ['*/15 * * * *', 'every 15 min'], ['0 3 * * 1', '0 3 * * 1']])('cleanup schedule %s reads "%s"', async (cron, text) => {
+    const cleanup = { ...servers[0].cleanup!, docker_cleanup_frequency: cron, force_docker_cleanup: true, delete_unused_volumes: true, disable_application_image_retention: true };
+    const { press, sees } = await open({ patch: { servers: [{ ...servers[0], cleanup }] } });
+    await press('2');
+    await sees(`schedule ${text} · above 80% · forced · removes rollback images · volumes yes`);
+    await press('c');
+    await sees('Removes unused images, unused volumes, unused networks. [y/N]');
+  });
   it('copes with a server that gives nothing', async () => {
     const bare = { uuid: 'x', name: 'old-01', ip: '192.0.2.99', is_reachable: false, is_usable: false, cleanupRuns: [], metricsError: 'metrics off' };
     const { press, sees } = await open({ patch: { servers: [{ ...bare, job: { state: 'failed', message: 'no space', at: NOW } }] } });

@@ -79,6 +79,18 @@ describe('one resource', () => {
     await press(KEY.down, KEY.enter);
     await sees('Build output');
   });
+  it('an app from a Docker image, with everything out of the ordinary', async () => {
+    const { press, sees } = await open();
+    app.calls.resourceDetail.mockResolvedValue({
+      kind: 'application',
+      app: {
+        uuid: 'x', name: 'x', status: 'running:unhealthy', description: 'Internal blog', build_pack: 'dockerimage', docker_registry_image_name: 'ghcr.io/acme/blog', base_directory: '/web', ports_mappings: '8080:80',
+        health_check_enabled: true, health_check_port: '9000', limits_cpus: '2', restart_count: 5, restart_limit_reached: true, last_online_at: '2026-01-15T14:00:00Z', is_maintenance_enabled: true,
+      },
+    } as never);
+    await press('3', '/', 'blog', KEY.enter, KEY.enter);
+    await sees('Internal blog', 'ghcr.io/acme/blog:latest', 'dir /web', 'mapped 8080:80', 'on /:9000', 'memory — · cpus 2', '5 automatic restart(s) · restart limit reached', '32m ago', 'Maintenance');
+  });
   it('stop needs the word stop', async () => {
     const { press, sees } = await openResource('shop-postgres');
     await sees('postgres:17', 'yes, port 5433');

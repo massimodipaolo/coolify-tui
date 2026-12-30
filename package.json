@@ -21,7 +21,6 @@
     "test:coverage": "vitest run --coverage",
     "deps:update": "pnpm update --latest && pnpm typecheck && pnpm build && pnpm test:coverage && pnpm audit",
     "console": "node dist/cli.js",
-    "serve": "tsx src/cli.tsx --serve",
     "screenshots": "tsx scripts/screenshots.ts",
     "prepare": "git config core.hooksPath .githooks || exit 0"
   },

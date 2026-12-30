@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Config } from '../../src/config.js';
-import { Store, type ResourceView } from '../../src/data/store.js';
+import { INTERVALS, Store, type ResourceView } from '../../src/data/store.js';
 import { ToolError } from '../../src/mcp/client.js';
 import { ALL_TOOLS, config } from '../helpers/store.js';
 
@@ -375,14 +375,17 @@ it('start refreshes on its intervals until stop', async () => {
   const store = open();
   const heard = vi.fn();
   store.subscribe(heard);
-  await store.start({ security: 1000 });
+  store.start();
+  await vi.advanceTimersByTimeAsync(0);
+  expect(store.getState().resources).toHaveLength(3);
   expect(heard).toHaveBeenCalled();
   const reads = () => restCalls.filter((c) => c === '/vulnerabilities').length;
-  await vi.advanceTimersByTimeAsync(3000);
-  expect(reads()).toBe(4);
+  expect(reads()).toBe(1);
+  await vi.advanceTimersByTimeAsync(2 * INTERVALS.security);
+  expect(reads()).toBe(3);
   store.stop();
   heard.mockClear();
-  await vi.advanceTimersByTimeAsync(700_000);
-  expect(reads()).toBe(4);
+  await vi.advanceTimersByTimeAsync(2 * INTERVALS.security);
+  expect(reads()).toBe(3);
   expect(heard).not.toHaveBeenCalled();
 });

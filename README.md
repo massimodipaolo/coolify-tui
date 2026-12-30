@@ -17,7 +17,6 @@ pnpm once                        # text snapshot, then exit
 pnpm start -- --json             # JSON snapshot, then exit
 pnpm start -- --check            # what needs attention; exit code 0 ok, 1 warnings, 2 errors, 3 unreachable
 pnpm start -- --readonly         # monitor only, no actions
-pnpm serve                       # read-only HTTP server for monitors (see "HTTP mode")
 pnpm start -- --profile staging  # start on another profile (see below)
 ```
 
@@ -61,12 +60,12 @@ Create the key at `<COOLIFY_API_URL>/security/api-tokens`, with the team you wan
 
 | Permission | Needed for |
 |---|---|
-| **Read** (`read`) | all monitoring, `--once`, `--json`, `--check` and `--serve` |
+| **Read** (`read`) | all monitoring, `--once`, `--json` and `--check` |
 | **Read sensitive data** (`read:sensitive`) | container logs |
 | **Deploy** (`deploy`) | restart, start, stop, deploy, cancel a deployment, restart a proxy |
 | **Write** (`write`), with Deploy | run a Docker cleanup |
 
-`Delete` and `Root` are never needed, and Coolify advises against `root` tokens for MCP clients. `Write` also lets the key change the Coolify configuration, so leave it out if you don't run cleanups from here. For `--serve`, use a separate key with only `Read`. Actions the key can't use are hidden.
+`Delete` and `Root` are never needed, and Coolify advises against `root` tokens for MCP clients. `Write` also lets the key change the Coolify configuration, so leave it out if you don't run cleanups from here. Actions the key can't use are hidden.
 
 ### Profiles
 
@@ -203,7 +202,6 @@ Coolify writes an audit event for **every MCP tool call, reads included**, while
 src/cli.tsx            entry point, flags, snapshot modes, one Store per profile
 src/config.ts          .env, profiles and flags
 src/snapshot.ts        --once text, --json shape, --check result
-src/serve.ts           --serve: read-only HTTP server
 src/mcp/client.ts      MCP client (Streamable HTTP): JSON results, errors, pagination, max 8 parallel calls
 src/mcp/rest.ts        REST client, max 6 parallel calls
 src/mcp/types.ts       shapes of the results used
@@ -236,32 +234,11 @@ The tests need no Coolify and never contact one: `test/setup.ts` clears the `COO
 
 `pnpm deps:update` moves every dependency to its latest version, major versions included, then runs the type check, the build, the tests with coverage and `pnpm audit`. It stops at the first step that fails. To go back: `git restore package.json pnpm-lock.yaml && pnpm install`.
 
-## HTTP mode (`--serve`)
+## Checking from a script (`--check`)
 
-One process polls Coolify and serves what the console knows, for monitoring tools such as Uptime Kuma. It is read-only: it never runs an action, and the API key stays in the process.
-
-```
-pnpm serve                                   # http://127.0.0.1:8787
-node dist/cli.js --serve --port 9000
-COOLIFY_SERVE_TOKEN=... node dist/cli.js --serve --host 0.0.0.0
-```
-
-| Endpoint | Returns |
-|---|---|
-| `GET /check` | a summary line, then one line per problem. **200** when there is nothing or only warnings, **503** on errors. `?fail=warning` also fails on warnings, `?format=json` returns `{code, status, errors, warnings, lines, summary, data_age_seconds}`. **503 UNKNOWN** while the first load runs, or when the data is older than three refresh rounds (Coolify can't be read). |
-| `GET /api/state` | the `--json` snapshot (see below), plus `data_age_seconds` and `stale` |
-| `GET /api/alerts` | the "Needs attention" list |
-| `GET /health` | `ok` while the process runs (no token needed) |
+`--check` prints one line per problem, then a summary, and exits with 0 (ok), 1 (warnings), 2 (errors) or 3 (Coolify can't be read). Run it on a schedule to be told when something is wrong; a key with only `Read` is enough. Every run is a full load, so don't run it every minute: Coolify audits its MCP calls (see "Data sources and refresh").
 
 What counts as an error or a warning is the same as on the Dashboard: errors are unreachable servers, disks at 90% or more, resources down, failed cleanups and resources flagged as exploited; warnings are disks at 80%, unhealthy resources, crash restarts and failed deployments in the last 24 hours, and image updates advised.
-
-**Access.** By default it listens on 127.0.0.1 only. To listen on any other address, set `COOLIFY_SERVE_TOKEN`; clients then send `Authorization: Bearer <token>` (in Uptime Kuma: the monitor's *Headers* field, `{"Authorization": "Bearer <token>"}`). Without a token it refuses to start on a non-local address. Use HTTPS in front of it (e.g. Coolify's proxy) when it is reachable from other machines.
-
-**Settings:** `--port` / `COOLIFY_SERVE_PORT` (8787), `--host` / `COOLIFY_SERVE_HOST` (127.0.0.1), `COOLIFY_SERVE_TOKEN`, `COOLIFY_SERVE_INTERVAL` (seconds between metric and deployment-history reads, default 180, minimum 30). `--profile` picks the team as in the console.
-
-**Cost.** Server metrics and the deployment history only exist in MCP, and Coolify audits every MCP call: with 15 servers that's about 17 audit events per interval, so about 8,000 a day at the default 180 s. Everything else is read through REST (not audited): running deployments every 30 s, resources every 2 minutes.
-
-**Uptime Kuma:** add an *HTTP(s)* monitor on `http://<host>:8787/check` (with the header if a token is set). It goes down when Coolify reports an error, and the response body shows which. For a monitor per concern, use *HTTP(s) - Keyword* and look for a server or app name in the body.
 
 ## JSON snapshot
 

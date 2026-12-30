@@ -97,17 +97,7 @@ describe('flags', () => {
     expect(errors[0]).toBe('Unknown profile "nope". Profiles: default, staging.');
   });
   it('modes', () => {
-    expect(loadConfig(['--once', '--json', '--check'])).toMatchObject({ once: true, json: true, check: true, serve: undefined });
-  });
-  it('--serve has safe defaults', () => {
-    expect(loadConfig(['--serve']).serve).toEqual({ host: '127.0.0.1', port: 8787, token: undefined, intervalMs: 180_000 });
-  });
-  it('--serve takes flags, then variables, and never polls faster than 30 s', () => {
-    Object.assign(process.env, { COOLIFY_SERVE_PORT: '9000', COOLIFY_SERVE_HOST: '0.0.0.0', COOLIFY_SERVE_TOKEN: ' t ', COOLIFY_SERVE_INTERVAL: '5' });
-    expect(loadConfig(['--serve']).serve).toEqual({ host: '0.0.0.0', port: 9000, token: 't', intervalMs: 30_000 });
-    expect(loadConfig(['--serve', '--port', '9100', '--host=::1']).serve).toMatchObject({ host: '::1', port: 9100 });
-    process.env.COOLIFY_SERVE_INTERVAL = 'soon';
-    expect(loadConfig(['--serve', '--port', 'abc']).serve).toMatchObject({ port: 8787, intervalMs: 180_000 });
+    expect(loadConfig(['--once', '--json', '--check'])).toMatchObject({ once: true, json: true, check: true });
   });
   it('withProfile switches, and ignores unknown names', () => {
     const cfg = loadConfig(['--once']);

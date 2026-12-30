@@ -27,17 +27,6 @@ export interface Config extends Profile {
   json: boolean;
   /** Print the alerts and exit 0 (ok), 1 (warnings) or 2 (errors); 3 if Coolify can't be read. */
   check: boolean;
-  /** Run the read-only HTTP server instead of the console. */
-  serve?: ServeConfig;
-}
-
-export interface ServeConfig {
-  host: string;
-  port: number;
-  /** Required unless bound to localhost: clients send "Authorization: Bearer <token>". */
-  token?: string;
-  /** How often server metrics and deployment history are read (ms): each read is audited by Coolify. */
-  intervalMs: number;
 }
 
 const truthy = (v?: string) => /^(1|true|yes|on)$/i.test(v ?? '');
@@ -83,7 +72,7 @@ export function readProfiles(env = process.env, forceReadonly = false): Profile[
 }
 
 /** A setting of this console. Not every COOLIFY_*: apps deployed on Coolify get COOLIFY_URL, COOLIFY_FQDN… */
-const OWN_SETTING = /^COOLIFY_(?:(?:.+_)?(?:API_URL|API_KEY|SERVERS|READONLY)|PROFILE|SERVE_(?:HOST|PORT|TOKEN|INTERVAL))$/;
+const OWN_SETTING = /^COOLIFY_(?:(?:.+_)?(?:API_URL|API_KEY|SERVERS|READONLY)|PROFILE)$/;
 
 /** True if the .env file has settings for this console (another project's .env doesn't). */
 function hasSettings(file: string): boolean {
@@ -112,22 +101,12 @@ export function loadConfig(args: string[]): Config {
     process.exit(1);
   }
 
-  const port = Number(argValue(args, '--port') ?? process.env.COOLIFY_SERVE_PORT ?? 8787);
-  const intervalS = Number(process.env.COOLIFY_SERVE_INTERVAL ?? 180);
   return {
     ...active,
     profiles,
     once: args.includes('--once'),
     json: args.includes('--json'),
     check: args.includes('--check'),
-    serve: args.includes('--serve')
-      ? {
-          host: argValue(args, '--host') ?? process.env.COOLIFY_SERVE_HOST ?? '127.0.0.1',
-          port: Number.isInteger(port) && port > 0 ? port : 8787,
-          token: process.env.COOLIFY_SERVE_TOKEN?.trim() || undefined,
-          intervalMs: Math.max(30, Number.isFinite(intervalS) ? intervalS : 180) * 1000,
-        }
-      : undefined,
   };
 }
 

@@ -258,8 +258,6 @@ export class Store {
     private mcp: CoolifyMcp,
     private rest: CoolifyRest,
     private cfg: Config,
-    /** Minutes of metric history read per server (the console draws 24 h sparklines). */
-    private metricsMinutes = 1440,
   ) {
     this.state = {
       profile: cfg.name,
@@ -367,14 +365,12 @@ export class Store {
     await Promise.all([this.refresh('deployments'), this.refresh('history')]);
   }
 
-  /** Loads everything, then refreshes each part on its interval (`intervals` overrides the defaults). */
-  start(intervals: Partial<Record<Source, number>> = {}) {
-    const done = this.refreshAll();
-    done.catch(() => {});
+  /** Loads everything, then refreshes each part on its interval. */
+  start() {
+    this.refreshAll().catch(() => {}); // the state holds the error
     for (const source of SOURCES) {
-      this.timers.push(setInterval(() => void this.refresh(source), intervals[source] ?? INTERVALS[source]));
+      this.timers.push(setInterval(() => void this.refresh(source), INTERVALS[source]));
     }
-    return done;
   }
 
   stop() {
@@ -513,7 +509,7 @@ export class Store {
   }
 
   private metrics(uuid: string) {
-    return this.mcp.data<Metrics>('get_server_metrics', { server_uuid: uuid, minutes: this.metricsMinutes });
+    return this.mcp.data<Metrics>('get_server_metrics', { server_uuid: uuid, minutes: 1440 });
   }
 
   private cleanupRuns(uuid: string) {
