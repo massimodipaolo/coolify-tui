@@ -14,8 +14,11 @@
   "scripts": {
     "start": "tsx src/cli.tsx",
     "once": "tsx src/cli.tsx --once",
-    "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
     "console": "node dist/cli.js",
     "serve": "tsx src/cli.tsx --serve",
     "screenshots": "tsx scripts/screenshots.ts",
@@ -29,8 +32,10 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
+    "@vitest/coverage-v8": "5.1.2",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "5.1.2"
   },
   "packageManager": "pnpm@12.15.0",
   "files": [

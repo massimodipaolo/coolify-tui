@@ -213,8 +213,24 @@ src/ui/                Ink components: App (screens + back stack + profile picke
 src/ui/screens/        Dashboard, Servers, Resources, Deployments, Security, Activity
 src/ui/views/          detail screens: ResourceDetail, Logs, DeploymentDetail (+ LogPane), VulnDetail
 scripts/screenshots.ts the images of this README, from sample data: `pnpm screenshots` redraws them
-.githooks/pre-commit   redraws the screenshots when a commit changes src/ (turned on by `pnpm install`)
+scripts/sample-data.ts the sample data, shared by the screenshots and the tests
+scripts/terminal.ts    runs the interface in a terminal in memory, for both
+test/                  the tests, laid out like src/
+.githooks/pre-commit   redraws the screenshots when a commit changes src/ or scripts/ (turned on by `pnpm install`)
 ```
+
+## Tests
+
+```
+pnpm test             # the whole suite, about 6 seconds
+pnpm test:watch       # runs again on every change
+pnpm test:coverage    # with V8 coverage: summary here, details in coverage/index.html
+pnpm typecheck
+```
+
+The tests need no Coolify and never contact one: `test/setup.ts` clears the `COOLIFY_*` variables and blocks every address but this machine. The API clients and the command line talk to a small fake Coolify (`test/helpers/coolify.ts`); the screens run on the sample data and are read as text.
+
+`pnpm test:coverage` fails when coverage drops below the limits in `vitest.config.ts`, and raises them when it improves. `src/cli.tsx` counts as 0%: it is tested, but as a separate process that coverage does not see.
 
 ## HTTP mode (`--serve`)
 

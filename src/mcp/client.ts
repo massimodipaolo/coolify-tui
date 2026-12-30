@@ -14,7 +14,9 @@ interface Paginated<T> {
 }
 
 function explainConnectError(e: unknown): Error {
-  const msg = e instanceof Error ? e.message : String(e);
+  // The SDK gives the HTTP status as `code`; its message holds only the body.
+  const code = (e as { code?: unknown } | undefined)?.code;
+  const msg = `${typeof code === 'number' && code >= 400 ? `${code} ` : ''}${e instanceof Error ? e.message : String(e)}`;
   if (/\b404\b/.test(msg)) return new Error('Coolify MCP not found (404): enable it in Coolify > Settings > Advanced > MCP server.');
   if (/\b401\b/.test(msg)) return new Error('Unauthorized (401): check COOLIFY_API_KEY.');
   if (/\b403\b/.test(msg)) return new Error('MCP is disabled for this team (403): enable it in Team > General.');

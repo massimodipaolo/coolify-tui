@@ -2,7 +2,7 @@
 # Redraws the README screenshots when the commit changes the code they show, and adds them to the commit.
 # Enabled by "pnpm install" (the prepare script). To skip it once: git commit --no-verify
 
-git diff --cached --quiet -- src scripts/screenshots.ts && exit 0
+git diff --cached --quiet -- src scripts && exit 0
 
 if [ ! -f node_modules/tsx/dist/cli.mjs ]; then
   echo "pre-commit: screenshots not redrawn, run 'pnpm install' first." >&2
@@ -10,7 +10,7 @@ if [ ! -f node_modules/tsx/dist/cli.mjs ]; then
 fi
 
 # The images are drawn from the files on disk: with changes left out of the commit they would show those too.
-if ! git diff --quiet -- src scripts/screenshots.ts; then
+if ! git diff --quiet -- src scripts; then
   echo "pre-commit: screenshots not redrawn, src has changes that are not in this commit. Run 'pnpm screenshots' later." >&2
   exit 0
 fi
