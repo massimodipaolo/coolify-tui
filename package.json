@@ -1,0 +1,36 @@
+{
+  "name": "coolify-tui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Terminal UI to monitor and operate Coolify, built on Coolify's MCP server",
+  "type": "module",
+  "bin": {
+    "coolify-tui": "dist/cli.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "tsx src/cli.tsx",
+    "once": "tsx src/cli.tsx --once",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "console": "node dist/cli.js",
+    "serve": "tsx src/cli.tsx --serve"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "ink": "^8.0.0",
+    "react": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "packageManager": "pnpm@12.15.0",
+  "files": [
+    "dist"
+  ]
+}
