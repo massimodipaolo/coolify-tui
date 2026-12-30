@@ -1,6 +1,10 @@
+<img src="assets/logo.svg" width="96" height="96" alt="">
+
 # coolify-tui
 
 A terminal UI to monitor and operate the Coolify servers. It's built with [Ink](https://github.com/vadimdemedes/ink) on Coolify's REST API and [MCP server](https://coolify.io/docs/mcp/what-is-mcp).
+
+> Unofficial project, not affiliated with or endorsed by Coolify.
 
 ```
 pnpm install
@@ -15,6 +19,25 @@ pnpm start -- --profile staging  # start on another profile (see below)
 
 Needs Node 22 or later and pnpm. `pnpm build` compiles to `dist/`, then `pnpm console` (or `node dist/cli.js`) runs it without `tsx`.
 
+### Install the `coolify-tui` command
+
+To run it from any folder, build it and link it globally, once, from the project folder:
+
+```
+pnpm build
+pnpm add -g .
+```
+
+If pnpm says it has no global bin directory, run `pnpm setup` and open a new terminal. Then:
+
+```
+coolify-tui                      # interactive console
+coolify-tui --once               # every flag above works, without the `--`
+coolify-tui --profile staging
+```
+
+The command is linked to the project folder and runs the compiled code: after a change, run `pnpm build` again. If you move or rename the folder, run `pnpm add -g .` again from there. To uninstall: `pnpm remove -g coolify-tui`.
+
 ## Configuration (`.env`)
 
 ```
@@ -23,6 +46,8 @@ COOLIFY_API_KEY=...
 COOLIFY_SERVERS=server-01.example.com,server-02         # optional; leave out for all servers
 COOLIFY_READONLY=1                                      # optional; same as --readonly
 ```
+
+The `.env` in the current folder is used if it has settings for this console, otherwise the one in the project folder. Variables already set in the environment win over both.
 
 ### Creating the API key
 

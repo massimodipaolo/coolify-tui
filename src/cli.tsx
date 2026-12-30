@@ -11,7 +11,7 @@ import { App } from './ui/App.js';
 
 const args = process.argv.slice(2);
 if (args.includes('--help') || args.includes('-h')) {
-  console.log(`coolify-tui — monitor and operate Coolify (REST API + MCP server)
+  console.log(`(•> coolify-tui — monitor and operate Coolify (REST API + MCP server)
 
 Usage: coolify-tui [--once | --json | --check | --serve] [--readonly] [--profile <name>]
 

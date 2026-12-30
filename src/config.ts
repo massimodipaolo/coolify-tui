@@ -1,6 +1,7 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseEnv } from 'node:util';
 
 /**
  * One Coolify instance + token. A Coolify token belongs to one team, so a profile is also how
@@ -81,11 +82,19 @@ export function readProfiles(env = process.env, forceReadonly = false): Profile[
   return profiles;
 }
 
+/** A setting of this console. Not every COOLIFY_*: apps deployed on Coolify get COOLIFY_URL, COOLIFY_FQDN… */
+const OWN_SETTING = /^COOLIFY_(?:(?:.+_)?(?:API_URL|API_KEY|SERVERS|READONLY)|PROFILE|SERVE_(?:HOST|PORT|TOKEN|INTERVAL))$/;
+
+/** True if the .env file has settings for this console (another project's .env doesn't). */
+function hasSettings(file: string): boolean {
+  return existsSync(file) && Object.keys(parseEnv(readFileSync(file, 'utf8'))).some((k) => OWN_SETTING.test(k));
+}
+
 export function loadConfig(args: string[]): Config {
-  // .env from the current folder, else from the project folder.
+  // .env from the current folder if it has our settings, else from the project folder.
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   for (const file of [resolve(process.cwd(), '.env'), resolve(root, '.env')]) {
-    if (existsSync(file)) {
+    if (hasSettings(file)) {
       process.loadEnvFile(file);
       break;
     }
