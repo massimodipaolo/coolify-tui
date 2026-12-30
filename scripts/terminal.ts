@@ -14,25 +14,36 @@ export interface Terminal {
   close(): void;
 }
 
-export async function openApp(store: Store, cfg: Config, { columns = 132, rows = 40, settleMs = 150, onSwitchProfile = undefined as ((name: string) => void) | undefined } = {}): Promise<Terminal> {
+/** The two ends of the terminal, for Ink's render, and what a person does with it. */
+export function memoryTerminal({ columns = 132, rows = 40, settleMs = 150 } = {}) {
   let frame = '';
   const stdout = Object.assign(new PassThrough(), { columns, rows, isTTY: true });
-  stdout.write = ((s: string) => {
+  stdout.write = ((s: string, ...rest: unknown[]) => {
     if (s.includes('COOLIFY')) frame = s;
+    // Ink waits for its last write before it exits.
+    const done = rest.at(-1);
+    if (typeof done === 'function') queueMicrotask(() => done());
     return true;
   }) as typeof stdout.write;
   const stdin = Object.assign(new PassThrough(), { isTTY: true, setRawMode() {}, ref() {}, unref() {} });
-  const app = render(createElement(App, { store, cfg, onSwitchProfile }), { stdout: stdout as never, stdin: stdin as never, debug: true, patchConsole: false, exitOnCtrlC: false });
-  const settle = () => new Promise((r) => setTimeout(r, settleMs));
-  await settle();
+  const settle = () => new Promise<void>((r) => setTimeout(r, settleMs));
   return {
+    options: { stdout: stdout as never, stdin: stdin as never, debug: true, patchConsole: false },
+    settle,
     frame: () => frame,
-    async press(...keys) {
+    async press(...keys: string[]) {
       for (const k of keys) {
         stdin.write(k);
         await settle();
       }
     },
-    close: () => app.unmount(),
   };
+}
+
+type Size = Parameters<typeof memoryTerminal>[0];
+export async function openApp(store: Store, cfg: Config, { onSwitchProfile, ...size }: Size & { onSwitchProfile?: (name: string) => void } = {}): Promise<Terminal> {
+  const { options, settle, frame, press } = memoryTerminal(size);
+  const app = render(createElement(App, { store, cfg, onSwitchProfile }), { ...options, exitOnCtrlC: false });
+  await settle();
+  return { frame, press, close: () => app.unmount() };
 }

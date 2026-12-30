@@ -16,12 +16,12 @@ export default defineConfig({
     pool: 'forks',
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'html', 'json-summary'],
+      reporter: ['text', 'html', 'json-summary', 'lcov'],
       include: ['src/**/*.{ts,tsx}'],
       // Only types.
       exclude: ['src/mcp/types.ts'],
       // The limits only go up: a run with better coverage raises them here, in whole percents.
-      thresholds: { statements: 94, branches: 85, functions: 92, lines: 96, autoUpdate: Math.floor },
+      thresholds: { statements: 96, branches: 87, functions: 94, lines: 98, autoUpdate: Math.floor },
     },
   },
 });

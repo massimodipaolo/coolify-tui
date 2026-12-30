@@ -228,7 +228,7 @@ pnpm typecheck
 
 The tests need no Coolify and never contact one: `test/setup.ts` clears the `COOLIFY_*` variables and blocks every address but this machine. The API clients and the command line talk to a small fake Coolify (`test/helpers/coolify.ts`); the screens run on the sample data and are read as text.
 
-`pnpm test:coverage` fails when coverage drops below the limits in `vitest.config.ts`, and raises them when it improves. `src/cli.tsx` counts as 0%: it is tested, but as a separate process that coverage does not see.
+`pnpm test:coverage` fails when coverage drops below the limits in `vitest.config.ts`, and raises them when it improves.
 
 ### Updating the dependencies
 
